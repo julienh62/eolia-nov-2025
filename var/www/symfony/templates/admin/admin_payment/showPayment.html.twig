@@ -1,0 +1,56 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}payment {% endblock %}
+
+{% block body %}
+    <h1>Détails du Paiement</h1>
+    <table>
+        <tr>
+            <th>Nom du client</th>
+            <th>Email du client</th>
+            <th>Date de création</th>
+            <th>Type de paiement</th>
+            <th>Montant</th>
+           
+            <th>Action</th>
+        </tr>
+        {% for paymentDetail in detailPayment %}
+            <tr>
+                <td>{{ paymentDetail.fullName }}</td>
+                <td>{{ paymentDetail.email }}</td>
+                <td>{{ paymentDetail.created|date('Y-m-d H:i:s') }}</td>
+                <td>{{ paymentDetail.title }}</td>
+                <td>{{ paymentDetail.value }}</td>
+                <td><a href="{{ path('admin_allPayments_show', {'userId': paymentDetail.userId}) }}">Voir tous les paiements du client</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+     
+
+
+
+    <a href="{{ path('app_admin_payment') }}">Retour à la liste des paiements</a>
+
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

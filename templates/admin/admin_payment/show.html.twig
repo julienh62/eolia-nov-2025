@@ -1,0 +1,56 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}payment {% endblock %}
+
+{% block body %}
+    <h1>paiement </h1>
+<h1>Paiements de l'élément d'achat</h1>
+
+<table>
+    <tr>
+    
+        <th>Paiement Effectué</th>
+        <th>Date du paiment</th>
+    </tr>
+    {% for payment in paymentDetails %}
+        <tr>
+       
+            <td>{{ payment.value }}</td>
+            <td>{{ payment.created |date('Y-m-d H:i:s')}}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<table>
+    <tr>
+        <th>Activité</th>
+        <th>Prix Unitaire</th>
+          <th>Quantité</th>
+        <th>  Somme totale des paiements:</th>
+         <th> Solde à payer</th>
+           <th> Statut</th>
+    </tr>
+
+        <tr>
+           
+            <td>{{ purchaseItem.activityName  }}</td>
+            <td>{{ purchaseItem.activityPrice | amount }}</td>
+            <td>{{ purchaseItem.quantity }}</td>
+            <td>{{ totalPayments }} </td>
+            <td>{{ remainingBalance }}</td>
+            <td>Statut: {{ purchaseStatus }}</td>
+        </tr>
+  
+</table>
+
+
+
+<a href="{{ path('add_payment', {'purchaseItemId': purchaseItem.id}) }}">Ajouter un paiement</a>
+
+
+<a href="{{ path('admin_allPayments_show', {'userId': userId}) }}">Voir tous les paiements</a>
+
+
+    <a href="{{ path('app_admin_payment') }}">Retour à la liste</a>
+
+{% endblock %}

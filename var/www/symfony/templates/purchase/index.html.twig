@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+{% block title %}Hello user!{% endblock %}
+{% block body %}
+
+
+ <main class="container">
+    
+                                
+      <div class ="purchasedesktop">
+        <h1>Mes commandes {{ fullname }}</h1>
+          <table class="tableau">
+                <thead>
+                  <tr>
+
+                      <th>Activité </th>
+              
+                      <th>Quantité  </th>
+
+                      <th>Début de la séance</th>
+              
+                      <th>Fin de la séance</th>
+                    
+                      <th>Total </th>
+
+
+
+                      {#  <th>PurchaseItemId</th> #}
+
+                      <th>Action</th>
+
+                   
+
+                  </tr>
+                </thead>
+      
+                               {# {{ dump(purchases) }} #}
+
+          
+                {% for item in groupedItems %} 
+                          <tr>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.quantity }}</td>
+                           
+
+                                      
+                         {#  <td>{{ item.calendarIds }}</td>#}
+                            <td>{{ item.start }}</td>
+                            <td>{{ item.end }}</td>
+                            <td>{{ item.quantity * item.activityPrice /100 }} €</td>
+                           
+                          
+                          {#  <td>{{ purchase.created_at }}</td>#}
+                  
+
+                          
+                      {#     <td>{{ purchase.id }}</td> #}
+
+                        
+                            
+                              <td>
+                                  <a href="{{ path('app_payment') }}" class="bouton-paiement"> Mes paiements</a>
+                              </td>
+
+                            
+                       
+         
+                          </tr>
+                {% endfor %}
+        
+          </table>
+      </div>  
+     <div>
+
+
+
+
+</div>
+
+    <div class ="purchasemobil">
+      <h1>Mes commandes</h1>
+
+              
+                 {% for item in groupedItems %} 
+              
+                    <p class="item-mobile">Activité</p>
+                    <p class="datatitem">{{ item.title  }}</p>
+              
+                    <p class="item-mobile">Date de début</p>
+                    <p class="datatitem">{{ item.start  }}</p>
+              
+                    <p class="item-mobile">Date de fin</h3>
+                    <p class="datatitem">{{ item.end }}</p>
+              
+                    <p class="item-mobile">Unité</h3>
+                    <p class="datatitem">{{ item.quantity }}</p>
+            
+                    <p class="item-mobile">Total</h3>
+                    <p class="datatitem">{{ item.total | amount }}</p>
+
+                    <p class="item-mobile">Date de fin</p>
+                
+
+                    <p  class="item-mobile">
+                        <a href="{{ path('app_payment') }}" class="bouton-paiement"> Mes paiements</a>
+                      </p>
+
+                  
+                    <hr>   
+
+
+                {%  endfor %}
+
+
+            
+      </div>  
+</main>
+
+
+
+{% endblock %}

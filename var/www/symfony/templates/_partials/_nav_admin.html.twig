@@ -1,0 +1,44 @@
+
+
+<header id="navbar" class="nav">
+    <a class="navbar-brand" href="/">
+			<img src="{{ asset('assets/uploads/Votre-logo.png')}}" alt="logo"></a>
+      
+							 <a class="dropdown-item" href="{{ path('app_admin_agenda')  }} ">Agenda</a>
+						
+							<a class="dropdown-item" href="{{ path('admin_staff_index')  }} ">Staffs</a>
+
+							<a class="dropdown-item" href="{{ path('app_admin_category_index')  }} ">Catégories </a>
+					
+							<a class="dropdown-item" href={{ path('admin_user_index') }} > Liste des utilisateurs</a>	
+							
+							<a class="dropdown-item" href="{{ path('admin_user_new')  }}"> Créer un utilisateur</a>
+							
+                            <a class="dropdown-item" href="{{ path('app_admin_payment')  }}"> Paiements</a>
+
+                             <a class="dropdown-item" href="{{ path('app_admin_typeofpayment_index')  }}">Type de paiement</a>
+
+							<a class="dropdown-item" href="{{ path('app_admin_category_setting_index')  }} "> Réglages</a>
+  </div>
+   
+</nav>
+
+
+     <a class="icon" onclick = "myFunction()">&#9776;</a>
+
+</header>
+ 
+<script>
+   console.log("cc-menu.js");
+/*le bouton icon va permuter nav et navresponsive au click */
+function myFunction() {
+ var x = document.getElementById("navbar");
+ if (x.className === "nav") {
+     x.className += " responsive";
+
+ } else {
+     x.className = "nav";
+ }
+}
+</script>
+

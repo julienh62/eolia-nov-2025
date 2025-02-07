@@ -1,0 +1,70 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}calendar index{% endblock %}
+
+{% block body %}
+    <h1>Les paiements</h1>
+
+    <div id="search">
+        <form id="searchForm">
+            <div id="formsearch">
+                
+                <div>
+                    <label for="begin">Date début recherche</label>
+                    <input type="date" id="begin" name="begin" value="{{ "now"|date("Y-m-d") }}">
+                </div>
+                <div>
+                    <label for="end">Date fin de recherche</label>
+                    {% set nextDay = "now"|date_modify("+15 day") %}
+                    <input type="date" id="end" name="end" value="{{ nextDay|date("Y-m-d") }}">
+                </div>
+                <div>
+                    <button class ="button" type="submit">Valider</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <div id="paymentList">
+        <div id="loadingIndicator">
+            <p>Veuillez patienter, nous lançons la recherche...</p>
+            <div class="loader"></div>
+        </div>
+
+    </div>
+
+
+    
+       
+
+  <div class ="show-detail">
+        <button id="printButton">Imprimer</button>
+    </div>
+
+
+
+
+
+{% block javascripts %}
+ 
+  <script>
+        document.getElementById('printButton').addEventListener('click', function() {
+            // Utilisez la fonction d'impression du navigateur
+            window.print();
+        });
+
+        // Cacher le bouton lors de l'impression
+        window.onbeforeprint = function() {
+            document.getElementById('printButton').style.display = 'none';
+        };
+
+        // Restaurer le bouton après l'impression
+        window.onafterprint = function() {
+            document.getElementById('printButton').style.display = 'block';
+        };
+    </script>
+
+     
+        <script src="{{ asset('assets/js/formsearchpayment.js') }}"></script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+    Paiement stripe
+{% endblock %}
+
+{% block body %}
+    <h1>Payez votre acompte avec Stripe</h1>
+ 
+   {% for purchase in allPurchaseDetails %}
+        {% for detail in purchase %}
+            <p>Début de l'activité : {{ detail.start|date('Y-m-d H:i:s') }}</p>
+            <p>Fin de l'activité: {{ detail.end|date('Y-m-d H:i:s') }}</p>
+            <p>Nom de l'activité :{{ detail.activityName }}</p>
+            <p>Prix de l'activité: {{ detail.activityPrice | amount }}</p>
+            <p>Quantité: {{ detail.quantity }}</p>
+        {% endfor %}
+        <br>
+    {% endfor %}
+ 
+     
+    <div class="indicationpaiement">
+        <p>Numéro de carte bancaire test : 4242 4242 4242 4242</p>
+        <p>Numéro à 3 chiffres et code postal</p>
+    </div>
+     <p> Total à régler :  {{ amountSomme | amount }} </p>
+     <p> Vous avez déja payé la somme de :  {{ paymentsTotal | amount }} </p>
+     <p> Vous allez payer la somme de :  {{ paymentAmount | amount }} </p>
+    <form id="payment-form">
+        <div id="card-element"></div>
+
+        <!-- Champ pour le numéro d'échéance 
+        <div class="form-group">
+            <label for="installment-number">Numéro d'échéance :</label>
+            <input type="number" id="installment-number" name="installment-number" min="1" required>
+        </div>-->
+
+        <button id="submit" class="success">
+            <div class="spinner hidden" id="spinner"></div>
+            <span id="button-text">Payer avec Stripe</span>
+        </button>
+        <p id="card-error" role="alert"></p>
+    </form>
+
+
+
+
+  
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <script>
+        const clientSecret = '{{ clientSecret }}';
+        const stripePublicKey = '{{ stripePublicKey }}';
+        const redirectAfterSuccesUrl = "{{ url('purchase_payment_success_lien', {'id': purchaseId }) }}";
+    </script>
+    <script src="/assets/js/payment.js"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{# templates/admin/purchaseitem/update.html.twig #}
+{% extends 'base.admin.html.twig' %}
+
+ {% block body %}
+ 
+   <h1>Modifier la quantité</h1>
+   <h2> Stock disponible : {{ activity.stock}}  <h2>
+ <div id="stockErrorMessage"></div>
+   
+  {{ form_start(form, {'attr': {'id': 'quantityForm'}}) }}
+
+{# Affichez les champs du formulaire #}
+{{ form_row(form.quantity) }}
+
+  {# Disable the submit button if the validation conditions are not met #}
+    <button id="submitButton" type="submit" disabled>Modifier la quantité</button>
+    {{ form_end(form) }}
+
+{{ form_end(form) }}
+
+{% endblock %}
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get references to the elements
+    var quantityInput = document.getElementById('{{ form.quantity.vars.id }}');
+    var form = document.getElementById('quantityForm');
+    var submitButton = document.getElementById('submitButton');
+    var errorMessage = document.getElementById('stockErrorMessage');
+
+    // Initial validation check
+    validateForm();
+
+    // Listen for changes in the quantity input
+    quantityInput.addEventListener('input', function() {
+        validateForm();
+    });
+
+    function validateForm() {
+        var quantity = parseInt(quantityInput.value, 10);
+        var isFormValid =  quantity <= {{ activity.stock }} && {{ isStockValid ? 'true' : 'false' }};
+        submitButton.disabled = !isFormValid;
+
+        // Update error message
+        if (quantity > {{ activity.stock }}) {
+            errorMessage.textContent = 'Stock insuffisant';
+        } else {
+            errorMessage.textContent = '';
+        }
+    }
+});
+</script>
+
+{% endblock %}
+   

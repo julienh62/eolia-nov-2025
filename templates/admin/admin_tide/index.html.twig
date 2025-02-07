@@ -1,0 +1,15 @@
+{# templates/tide/index.html.twig #}
+
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}Marées{% endblock %}
+
+{% block body %}
+    <h1>Marées</h1>
+
+    <ul>
+        {% for tide in tides %}
+            <li>{{ tide.date|date('Y-m-d') }} - Marée basse : {{ tide.heureBasse|date('H:i') }} - Marée haute : {{ tide.heureHaute|date('H:i') }} - Coeff : {{ tide.coeff }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

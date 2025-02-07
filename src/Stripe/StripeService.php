@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Stripe;
+
+use App\Entity\Purchase;
+use Stripe\Stripe;
+use Stripe\PaymentIntent;
+
+
+
+class StripeService {
+
+    protected $secretKey;
+    protected $publicKey;
+    
+    public function __construct(string $secretKey, string $publicKey){
+        $this->secretKey = $secretKey;
+        $this->publicKey = $publicKey;
+    }
+
+    public function getPublicKey() : string {
+        return $this->publicKey;
+    }
+    
+ 
+    public function getPaymentIntent(int $amount, string $currency) {
+        \Stripe\Stripe::setApiKey($this->secretKey);
+        return PaymentIntent::create([
+            'amount' => $amount,
+            'currency' => $currency
+        ]);
+    }
+
+
+
+}

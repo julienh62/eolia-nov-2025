@@ -1,0 +1,12 @@
+
+
+{% block body %}
+    <p>Bonjour hello {{ user.getFullName() }},</p>
+      <a href="https://jereservemonactivite.fr/login">  1- Connectez vous </a>
+      <p> 2-  puis utilisez le lien de paiement pour valider votre commande.</p>
+
+      
+  <a href="{{ url('purchase_payment_form_lien', {'id': purchaseId, 'purchaseItemId': purchaseItemId   }) }}">Lien de paiement</a>
+
+    <p>Cordialement</p>
+{% endblock %}

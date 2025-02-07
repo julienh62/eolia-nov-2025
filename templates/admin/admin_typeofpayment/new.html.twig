@@ -1,0 +1,11 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}New typeOfPayment{% endblock %}
+ 
+{% block body %}
+    <h1>Créer nouveau type de paiement</h1>
+
+    {{ include('admin/admin_typeofpayment/_form.html.twig') }}
+
+    <a href="{{ path('app_admin_typeofpayment_index') }}">Retour à la liste</a>
+{% endblock %}

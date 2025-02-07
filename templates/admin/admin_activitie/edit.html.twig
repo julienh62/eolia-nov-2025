@@ -1,0 +1,13 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}Edit Activity{% endblock %}
+
+{% block body %}
+    <h1>Edit Activity</h1>
+
+    {{ include('admin_activitie/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    <a href="{{ path('app_admin_activitie_index') }}">Retour à la liste</a>
+
+    {{ include('admin_activitie/_delete_form.html.twig') }}
+{% endblock %}

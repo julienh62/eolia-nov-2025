@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ContactController!{% endblock %}
+
+{% block body %}
+
+<div class="container">
+  {# templates/contact/contact_form.html.twig #}
+
+{{ form_start(form, { 'attr': {'id': 'demo-form'} }) }}
+
+ 
+ {{ form_row(form.objetDuMessage ) }}
+{{ form_row(form.name ) }}
+{{ form_row(form.phone) }}
+<div style="display:none;">
+    {{ form_label(form.website) }}
+    {{ form_widget(form.website) }}
+</div>
+{{ form_row(form.email) }}
+
+
+
+ <div class="form-group">
+        {{ form_label(form.message) }}
+              {{ form_widget(form.message, { 'attr': {'rows': 10, 'cols': 100} }) }}
+        {{ form_errors(form.message) }}
+
+
+<div class="g-recaptcha" data-sitekey="6LeAHCYqAAAAAJMDD6tSbC0EFLr8YtWXR40ADpdh" data-callback="onSubmit" data-action="submit"></div>
+    </div>
+
+
+
+
+
+{{ form_end(form) }}
+
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+  <script>
+   function onSubmit(token) {
+     if (token) {
+       // Le ReCaptcha est validé, soumettre le formulaire
+       console.log("ReCaptcha validé. Envoi du formulaire...");
+       document.getElementById("demo-form").submit();
+     } else {
+       // Le ReCaptcha n'est pas validé, afficher un message d'erreur
+       console.log("ReCaptcha non validé. Affichage du message d'erreur.");
+       var errorMessage = document.createElement('p');
+       errorMessage.textContent = "Veuillez cocher la case 'Je ne suis pas un robot' pour vérifier que vous n'êtes pas un robot.";
+       errorMessage.style.color = 'red';
+       document.getElementById("demo-form").appendChild(errorMessage);
+     }
+   }
+
+   // Empêcher la soumission du formulaire si le ReCaptcha n'est pas validé
+   document.getElementById("contact_envoyer").addEventListener("click", function(event) {
+     var token = grecaptcha.getResponse();
+     if (!token) {
+       // Le ReCaptcha n'est pas validé, annuler la soumission du formulaire
+       console.log("Le ReCaptcha n'est pas validé. Le formulaire ne sera pas soumis.");
+       event.preventDefault(); // Annuler l'événement de soumission du formulaire
+     }
+   });
+</script>
+ <script src="https://www.google.com/recaptcha/api.js">defer</script> 
+<head>
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LczGyYqAAAAAOBntKsKmHKwcrsXZXObVn-vBIX-">defer</script>
+  <!-- Your code -->
+</head>
+
+ {% endblock %}
+
+
+
+
+

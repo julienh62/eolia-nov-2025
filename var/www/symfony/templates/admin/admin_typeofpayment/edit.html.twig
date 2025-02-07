@@ -1,0 +1,13 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}Edit type de paiement{% endblock %}
+
+{% block body %}
+    <h1>Edit TypeOfPayment</h1>
+
+    {{ include('admin/admin_typeofpayment/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    <a href="{{ path('app_admin_typeofpayment_index') }}">Retour à la liste</a>
+
+    {{ include('admin/admin_typeofpayment/_delete_form.html.twig') }}
+{% endblock %}

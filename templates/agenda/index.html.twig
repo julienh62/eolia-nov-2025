@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello AgendaController!{% endblock %}
+
+{% block body %}
+    <h1>Calendrier de toutes les séances </h1>
+    <div id="calendrier" style="display:none;"> </div>
+
+    <style>
+        #calendrier {
+            min-height: 135em;
+        }
+        .fc-event-main {
+            text-align: left;
+        }
+    </style>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let calendarElt = document.getElementById('calendrier');
+            let calendar;
+            let eventsData = {{ data|raw }};
+            let visibleStatus = {{ visible ? 'true' : 'false' }};
+
+            console.log('Initial visibility status:', visibleStatus); // Debug visibility status
+            console.log('Initial events data:', eventsData); // Debug events data
+
+            if (visibleStatus) {
+                calendarElt.style.display = 'block';
+
+                let mediaQuery = window.matchMedia("(max-width: 1000px)");
+
+                function updateCalendarDuration() {
+                    if (calendar && mediaQuery.matches) {
+                        calendar.changeView('timeGridThreeDay');
+                    } else if (calendar) {
+                        calendar.changeView('timeGridWeek');
+                    }
+                }
+
+                window.onload = () => {
+                    // Filter events based on visibility
+                    let filteredEvents = eventsData.filter(event => event.visible);
+                    console.log('Filtered events:', filteredEvents); // Debug filtered events
+
+                    calendar = new FullCalendar.Calendar(calendarElt, {
+                        slotMinTime: '06:00',
+                        eventContent: function (arg) {
+                            let stockg = arg.event.extendedProps.stock;
+                            let visible = arg.event.extendedProps.visible;
+
+                            console.log('Event visibility:', visible); // Debug individual event visibility
+
+                            if (stockg === null || stockg === undefined || isNaN(stockg)) {
+                                stockg = 0;
+                            }
+
+                            let stock = parseInt(stockg, 10);
+
+                            let quantityCommandedg = arg.event.extendedProps.quantityCommanded;
+
+                            if (quantityCommandedg === null || quantityCommandedg === undefined || isNaN(quantityCommandedg)) {
+                                quantityCommandedg = 0;
+                            }
+
+                            let quantityCommanded = parseInt(quantityCommandedg, 10);
+
+                            let stockHtml = '<div class="event-stock"> Il reste : ' + stock + ' places</div>';
+
+                            let titleStyle = 'font-weight: bold; font-size: 20px; text-align:left;';
+
+                            return {
+                                html: '<div style="' + titleStyle + '">' + arg.event.title + '</div>' + stockHtml
+                            };
+                        },
+                        initialView: 'timeGridWeek',
+                        views: {
+                            timeGridWeek: {
+                                type: 'timeGrid',
+                                duration: { days: 7 }
+                            },
+                            timeGridThreeDay: {
+                                type: 'timeGrid',
+                                duration: { days: 3 }
+                            },
+                            timeGridOneDay: {
+                                type: 'timeGrid',
+                                duration: { days: 1 }
+                            },
+                        },
+                        locale: 'fr',
+                        timeZone: 'Europe/Paris',
+                        headerToolbar: {
+                            start: 'prev,next today',
+                            center: 'title',
+                            end: 'dayGridMonth,timeGridWeek,timeGridThreeDay,timeGridOneDay'
+                        },
+                        buttonText: {
+                            today: 'Aujourd\'hui',
+                            timeGridOneDay: '1 jour',
+                            timeGridThreeDay: '3 jours',
+                            timeGridWeek: '7 jours',
+                            month: 'Mois',
+                        },
+                        events: filteredEvents,
+                    });
+
+                    calendar.on('eventClick', (e) => {
+                        let encodedId = encodeURIComponent(e.event.id);
+                        let url = "https://jereservemonactivite.fr/activitieshow/" + encodedId;
+                        window.location.href = url;
+                    });
+
+                    calendar.render();
+                    updateCalendarDuration();
+                };
+
+                mediaQuery.addEventListener('change', () => {
+                    updateCalendarDuration();
+                });
+            } else {
+                console.error('Calendar element not visible!');
+            }
+        });
+    </script>
+{% endblock %}
