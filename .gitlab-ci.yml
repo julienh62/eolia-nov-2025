@@ -1,7 +1,15 @@
 stages:
   - test
+  - deploy
 
 test:
   stage: test
   script:
-    - echo "CI/CD Pipeline is working!"
+    - composer install --no-interaction
+    - ./vendor/bin/phpunit
+
+deploy:
+  stage: deploy
+  script:
+    - scp -r . root@212.132.107.177:/var/www/symfony
+    - ssh root@212.132.107.177 'cd /var/www/symfony && composer install --no-interaction'
