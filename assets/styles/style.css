@@ -76,7 +76,7 @@ a {
   text-decoration: none;
   color: #3383a9;
   font-size: 4rem;
- /* margin: 1rem;   */
+ /* margin: 1rem;supprimer car decale les elmnts de l'agenda */
 }
 
 input {
@@ -168,7 +168,7 @@ header {
 header > a,
 header button {
   color: #000000;
-  margin: 0 15px;
+  margin: 0 10px;
   font-size: 2.5rem;
   display: none;
   text-decoration: none;
@@ -213,6 +213,7 @@ header.responsive button,
   text-align: left;
 }
 
+
 /*////////////////////////////////////// 
 //////////       body  (mobil)      //////////
 //////////////////////////////////////*/
@@ -225,14 +226,6 @@ body {
 .consultplaning {
   display: none;
 }
-.imgslider {
-  max-width: 100%; /* Largeur maximale de l'image */
-  max-height: 100%; /* Hauteur maximale de l'image */
-  object-fit: cover; /* Redimensionne l'image tout en conservant ses proportions */
-  border: #141414 2px solid;
-  box-shadow: 1px 1px 1px black;
-}
-
 #slidermobil {
   position: relative;
   top: 0;
@@ -282,16 +275,16 @@ body {
 
 .titreh2 {
   text-align: center;
-  display: flex;
-  margin: 0rem 3rem 0rem 3rem;
-  line-height: 4rem;
-  justify-content: center;
+    display: flex;
+    margin: 0rem 3rem 0rem 3rem;
+    line-height: 4rem;
 }
 
 .htitrecat {
   margin: 4rem 0rem 4rem 0rem;
   font-size: 4rem;
   text-align: center;
+  justify-content: center;
 }
 
 
@@ -469,7 +462,6 @@ body {
 iframe {
   margin:3rem;
 }
-
 /*.navbar-toggler-icon {
     font-size: 4em;
 
@@ -516,17 +508,21 @@ iframe {
   padding: 20px;
 }
 
-#activity_edit_start_time, #activity_edit_end_time, #activity_start_time, #activity_end_time, #activity_category, 
-#activity_edit_category, #staff_schedule_start_time, #staff_schedule_end_time {
- 
-   margin: 4rem
+ #activity_edit_start_time, #activity_edit_end_time, #activity_start_time, #activity_end_time, #activity_category, 
+ #activity_edit_category, #staff_schedule_start_time, #staff_schedule_end_time {
+  
+    margin: 4rem
 }
 #activity_edit_start_time_minute, #activity_edit_start_time_hour
-, #activity_edit_end_time_hour, #activity_edit_end_time_minute , #activity_start_time_hour,
- #activity_start_time_minute, #activity_end_time_hour ,#activity_end_time_minute, #activity_category,
-  #activity_edit_category , #staff_schedule_start_time_hour, #staff_schedule_start_time_minute, 
-  #staff_schedule_end_time_hour, #staff_schedule_end_time_minute, #staff_schedule_category {
- font-size:18px;
+ , #activity_edit_end_time_hour, #activity_edit_end_time_minute , #activity_start_time_hour,
+  #activity_start_time_minute, #activity_end_time_hour ,#activity_end_time_minute, #activity_category,
+   #activity_edit_category , #staff_schedule_start_time_hour, #staff_schedule_start_time_minute, 
+   #staff_schedule_end_time_hour, #staff_schedule_end_time_minute, #staff_schedule_category {
+  font-size:18px;
+}
+
+.required {
+  margin: 2rem;
 }
 
 .registration-form label[for="registrationForm_plainPassword"] {
@@ -545,10 +541,8 @@ input[type="checkbox"] {
   transform: scale(3);
   margin-left: 3rem;
 }
-.button {
-  margin: 3rem;
-  padding: 2rem;
-}
+
+
 /*******************************
              page agenda
 *******************************/
@@ -557,7 +551,7 @@ input[type="checkbox"] {
 .event-info {
   color:white;
   text-shadow: 1px 1px 2px black;
- text-align:start;
+  text-align:start;
 }
 .fc-timegrid-event-harness fc-timegrid-event-harness-inset{
         margin:10px;
@@ -565,7 +559,10 @@ input[type="checkbox"] {
 
 
 
-
+.button {
+  margin: 3rem;
+  padding: 2rem;
+}
 
 /*******************************
              page calendar
@@ -575,16 +572,30 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
 }
+
+#loadingIndicator {
+  display: none;
+}
+.loader {
+  border: 4px solid #f3f3f3; /* Couleur de la bordure */
+  border-top: 4px solid #3498db; /* Couleur de la bordure du dessus */
+  border-radius: 50%;
+  width: 20px; /* Diamètre de l'indicateur */
+  height: 20px; /* Diamètre de l'indicateur */
+  animation: spin 1s linear infinite; /* Animation de rotation */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 #min-price,
 #calendar-select,
 #begin,
 #end {
   font-size: 4rem;
   margin: 2rem;
-}
-#calendarList .calendar-item p {
-  font-size: 4rem; /* Augmente la taille de la police des résultats */
-  margin: 2rem 0; /* Augmente la marge autour des résultats */
 }
 .all {
 }
@@ -613,7 +624,7 @@ input[type="checkbox"] {
   margin: 2rem;
 }
 
-#calendrier {
+/* #calendrier {
   width: 80%;
   margin: auto;
   padding-top: 4rem;
@@ -644,7 +655,7 @@ input[type="checkbox"] {
 }
 #calendrier div.fc-view-harness {
   height: 1500px !important;
-}
+} /*/
 
 /*////////////////////////////////////// 
 //////////     admin    //////////
@@ -805,13 +816,16 @@ hr {
   justify-content: center;
   align-items: center;
 }
+
 .imgsite {
-  border:#141414 2px solid;
-  box-shadow: 1px 1px 1px black;
     width: 675px;
     height: 225px;
-    margin-top:6rem;
+  border:#141414 2px solid;
+  box-shadow: 1px 1px 1px black;
+  margin-top:6rem;
 }
+
+
 /***********************************************
                      page panier        
  ************************************************/
@@ -962,8 +976,8 @@ a.fab {
   th {
     text-align: center;
     font-size: 2rem;
-    /*padding: 2rem;  supprimé car probleme affichage agenda 
-    margin-top: 4rem;  */
+   /* padding: 2rem;   supprimer car probleme affichage agenda
+    margin-top: 4rem;*/
   }
   td {
     text-align: center;
@@ -976,7 +990,7 @@ a.fab {
     font-size: 1.6rem;
     padding: 1rem 0rem 1rem 0rem;
   }
- 
+  
   button,
   label {
     font-size: 3rem;
@@ -1006,7 +1020,8 @@ a.fab {
         color: #eaf4fe;
     }     /*/
 
- 
+  
+
   .titre-accueil {
     display: flex;
     flex-direction: column;
@@ -1275,8 +1290,8 @@ a.fab {
   .imgslider {
     width: 100%;
   }
-
-
+  
+ 
 
   #slider {
     position: relative;
@@ -1323,13 +1338,10 @@ a.fab {
     font-size: 2rem;
   }
 
-
-
   .imgsite {
     width: 400px;
     height: 150px;
 }
-
 
   /*********************************************
                  admin  desktop                
@@ -1491,8 +1503,6 @@ a.fab {
     display: flex;
     flex-direction: row;
   }
-
-  /*
   #calendrier {
     width: 100%;
     margin: auto;
@@ -1519,7 +1529,8 @@ a.fab {
   }
   #calendrier div.fc-view-harness {
     height: 800px !important;
-  } */
+  }
+
   /************************************
 /*            page login    desktop /*************************************/
 
@@ -1566,6 +1577,7 @@ a.fab {
 
   .colonnetableaux {
     padding: 1rem 2rem 1rem 2rem;
+    border: 1px solid #1c8db8;
     width: 300px;
   }
 

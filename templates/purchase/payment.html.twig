@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Payez votre acompte avec Stripe</h1>
+    <h1>Paiement</h1>
     <h3>Montant du paiement: {{ paymentAmount | amount }}</h3>
     <div class="indicationpaiement">
         <p>Numéro de carte bancaire test : 4242 4242 4242 4242</p>
@@ -24,7 +24,7 @@
 
     <button id="submit" class="btn btn-success">
         <div class="spinner hidden" id="spinner"></div>
-        <span id="button-text">Payer avec Stripe</span>
+        <span id="button-text">Payer</span>
     </button>
     <p id="card-error" role="alert"></p>
 </form>

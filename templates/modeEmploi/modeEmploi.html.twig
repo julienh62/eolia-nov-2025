@@ -1,0 +1,172 @@
+{% extends 'base.html.twig' %}
+
+
+{% block title %}Mode d'emploi- Espace Admin{% endblock %}
+
+{% block body %}
+          
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode d'Emploi - Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #0056b3;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mode d'Emploi</h1>
+    
+    
+    <div class="section">
+     <h2>1. Gestion des Catégories (Événements et Activités)</h2>
+        <p>Cette section permet d’organiser les événements visibles dans l’agenda et proposés aux clients ou aux employés.</p>
+
+        <h3>Créer une catégorie</h3>
+        <ul>
+            <li>Accédez au menu <strong>Admin > Catégories</strong>.</li>
+            <li>Cliquez sur <strong>Créer une catégorie</strong>.</li>
+            <li>Saisissez un nom (ex : "Char à voile", "Réunion interne").</li>
+            <li>
+                <strong>Définir le type d'événement :</strong>
+                <ul>
+                    <li>Cochez <strong>"Activity"</strong> si c'est une activité pour les clients.</li>
+                    <li>Ne cochez pas si c'est un événement interne (ex : maintenance, réunion).</li>
+                </ul>
+            </li>
+            <li>Ajoutez une image associée pour illustrer la catégorie.</li>
+            <li>Enregistrez la catégorie.</li>
+        </ul>
+
+        <h3>Modifier ou supprimer une catégorie</h3>
+        <ul>
+            <li>Dans la liste des catégories, trouvez celle à modifier.</li>
+            <li>Cliquez sur <strong>Modifier</strong> pour changer les informations.</li>
+            <li>Cliquez sur <strong>Supprimer</strong> pour la supprimer définitivement.</li>
+        </ul>
+       
+    </div>
+
+    <hr>
+    
+    <div class="section">
+        <h2>👥 2. Staffs (Gestion du personnel)</h2>
+        <ul>
+            <li>Consulter la liste des employés.</li>
+            <li>Ajouter ou modifier un membre du personnel.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+            <h2>8. Gestion de l'Agenda</h2>
+              <p>La page "Agenda" permet d'accéder à un calendrier interactif.</p>
+              <p> L'affichage est en mode semaine par défaut, avec la possibilité de basculer en vue mensuelle, sur 3 jours ou sur une seule journée.</p>
+
+            <h3>Créer un événement dans l'agenda</h3>
+            <ul>
+                <li>Cliquez sur l'agenda à la date et heure souhaitées.</li>
+              
+                <li>Choisissez entre "Staff" (pour les employés) ou "Activité" (pour les clients).</li>
+
+                <li>Un formulaire s'ouvre avec l'heure et la date préremplies.</li>
+            </ul>
+
+            <h3>Création d'une activité</h3>
+            <ul>
+                <li>Si vous sélectionnez "Activité", un formulaire s'affiche pour préciser :</li>
+                <ul>
+                    <li>Horaire de fin</li>
+                    <li>Titre de l'activité (ex: "Débutant Char à Voile")</li>
+                    <li>Nombre de places disponibles</li>
+                    <li>Cochez la case visible si vous souhaitez que la seance soit visible pour les clients</li>
+                    <li>Ne cochez pas visible si vous vous n'etes pas encore sûr de cette séance, la séance n'apparaitra alors que pour vous  "Admin"</li>
+                    <li>Catégorie de l'activité</li>
+                    <li>Staff encadrant</li>
+                    <li>Prix (modifiable par rapport au prix par défaut défini dans les réglages)</li>
+                </ul>
+                <li>Une fois validée, la séance apparaît dans l'agenda avec la couleur associée à la catégorie.</li>
+
+            </ul>
+            <h3>Création d'un évenement pour le staff (les employés)</h3>
+            <ul>
+                <li>Si vous sélectionnez "Staff", un formulaire s'affiche pour préciser :</li>
+                <ul>
+                    <li>Horaire de fin</li>
+                    <li>Titre de l'activité (ex: "Accueil")</li>
+                    <li>Catégorie (Accueil, Atelier,  Bureau ) </li>
+                    <li>Staff assigné à l'évènement</li>
+                </ul>
+                <li>Une fois validée, l'évenement apparaît dans l'agenda avec la couleur associée à la catégorie.</li>
+
+            </ul>
+    </div>
+    
+    <div class="section">
+        <h2>👤 4. Liste des utilisateurs</h2>
+        <ul>
+            <li>Rechercher un utilisateur par nom, email ou téléphone.</li>
+            <li>Consulter ses commandes et paiements.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>➕ 5. Créer un utilisateur</h2>
+        <ul>
+            <li>Ajout manuel d’un nouvel utilisateur.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>💳 6. Paiements (Suivi des transactions)</h2>
+        <ul>
+            <li>Rechercher un paiement par date.</li>
+            <li>Chaque paiement est lié à un utilisateur et une activité.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>🏦 7. Type de paiement</h2>
+        <ul>
+            <li>Créer des modes de paiement (CB, chèque vacances, espèces, etc.).</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>⚙️ 8. Réglages (Personnalisation du site)</h2>
+        <ul>
+            <li>Changer la couleur de fond et du texte pour chaque catégorie d'evenements</li>
+            <li>La couleur est de plus en plus foncée selon le taux de remplissage de l'activité. </li>
+            <li>Définir les prix par catégorie d’activité.</li>
+        </ul>
+    </div>
+    
+    <p><strong>Besoin d’aide ?</strong> Contactez l’administrateur principal à l'adresse suivante;   jhennebo@gmail.com </p>
+    
+</body>
+</html>
+
+
+{% endblock %} 

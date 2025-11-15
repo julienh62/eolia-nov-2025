@@ -3,14 +3,15 @@
 {% block title %}Allpayment {% endblock %}
 
 {% block body %}
- <h1>All Payments for {{ user.username }}</h1>
+ <h1>Tous les paiements de {{ user.fullName }}</h1>
+ <h2>{{ user.email }}</h2>
 
          <div class ="purchasedesktop">
    
           <table border="1">
             <thead>
               <tr>
-                      <th>Titre  </th>
+                      <th>Titre </th>
                       <th>Quantité  </th>
                       <th>Début de la séance</th>
                       <th>Fin de la séance</th>
@@ -78,7 +79,8 @@
 
 
     {% for payment in paymentDetails %}
-        <h3> Paiement : {{ payment.value | amount }} Date : {{ payment.created |date('Y-m-d H:i:s') }} Payé avec : {{ payment.title  }}</h3>  
+        <h3> Paiement : {{ payment.value | amount }} 
+        -------Date : {{ payment.created |date('Y-m-d H:i:s') }} -------  Type de paiement : {{ payment.title  }}</h3>  
     {% endfor %}
 
         <h2>Total des commandes  {{ totalAllPurchase | amount }}</h2>

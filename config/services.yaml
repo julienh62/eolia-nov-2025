@@ -16,7 +16,10 @@ services:
         tags:
             - { name: twig.extension }
             # This tag registers the GenerateLinkExtension as a Twig extension
-
+  
+  App\Twig\PhoneFormatedExtension:
+        tags: ['twig.extension']
+        
   # default configuration for services in *this* file
   _defaults:
     autowire: true # Automatically injects dependencies in your services.

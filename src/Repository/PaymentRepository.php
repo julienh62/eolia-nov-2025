@@ -141,6 +141,77 @@ class PaymentRepository extends ServiceEntityRepository
            }
 
            
+// pour un calendrier donné
+public function getDetailPaymentByActivity(int $activityId, array $userIds = [])
+{
+    $qb = $this->createQueryBuilder('p')
+        ->join('p.PurchaseItems', 'pui')
+        ->join('pui.purchase', 'puip')
+        ->join('puip.user', 'puipu')
+        ->join('p.TypeOfPayments', 'pt')
+        ->select('p.value, p.created, pt.title, puipu.fullName, puipu.id as userId, puipu.email')
+        ->andWhere('pui.activity = :activityId')
+        ->setParameter('activityId', $activityId);
+
+    // Si on veut filtrer par utilisateurs spécifiques
+    if (!empty($userIds)) {
+        $qb->andWhere('puipu.id IN (:userIds)')
+           ->setParameter('userIds', $userIds);
+    }
+
+    return $qb->getQuery()->getResult();
+}
+
+
+// pour un calendrier donné
+public function getDetailPaymentByActivityUser(int $activityId, ?int $userId = null)
+{
+    $qb = $this->createQueryBuilder('p')
+        ->join('p.PurchaseItems', 'pui')
+        ->join('pui.purchase', 'puip')
+        ->join('puip.user', 'puipu')
+        ->join('p.TypeOfPayments', 'pt')
+        ->select('p.value, p.created, pt.title, puipu.fullName, 
+        puipu.id as userId, puipu.email, pui.id as activityId')
+        ->where('pui.activity = :activityId')  // On filtre directement avec le bon activityId
+        ->setParameter('activityId', $activityId);
+
+    // Filtrer par utilisateur spécifique si un ID est fourni
+    if (!empty($userId)) {
+        $qb->andWhere('puipu.id = :userId')
+           ->setParameter('userId', $userId);
+    }
+
+    return $qb->getQuery()->getResult();
+}
+
+public function getDetailPaymentByActivityUserIds(array $activityIds, ?int $userId = null)
+{
+    $qb = $this->createQueryBuilder('p')
+        ->join('p.PurchaseItems', 'pui')
+        ->join('pui.purchase', 'puip')
+        ->join('puip.user', 'puipu')
+        ->join('p.TypeOfPayments', 'pt')
+        ->join('pui.activity', 'a') // Jointure avec l'entité Activity
+        ->select('p.value, p.created, pt.title, puipu.fullName, 
+                  puipu.id as userId, puipu.email, a.id as activityId') // Utiliser a.id pour activityId
+        ->where('a.id IN (:activityIds)')  // Filtrer par les activityIds
+        ->setParameter('activityIds', $activityIds);  // Passer le tableau des activityIds
+
+    // Filtrer par utilisateur spécifique si un ID est fourni
+    if (!empty($userId)) {
+        $qb->andWhere('puipu.id = :userId')
+           ->setParameter('userId', $userId);
+    }
+
+    return $qb->getQuery()->getResult();
+}
+
+
+
+
+
+
 //recuperer les quantité commandées, nom et quantité
 // pour un calendrier donné
 public function getDetailPayment($id)

@@ -4,113 +4,174 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use App\Repository\PurchaseRepository;
+use App\Repository\PurchaseItemRepository;
+use App\Repository\PaymentRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Service\Formatdate;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\Security;
-use Symfony\Component\Security\Core\User\UserInterface;
-use Twig\Environment;
+use Symfony\Component\HttpFoundation\Response;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 
 class AdminPurchaseUserController extends AbstractController
 {
-
-    #[Route('admin/purchase/user/{id}', name: 'admin_user_purchase', methods: ['GET'])]
-    public function index(User $user, $id, Formatdate $formatdateService,
-    PurchaseRepository $purchaseRepository)
-    {
-        
-
+    #[Route('admin/purchase/user/{user}', name: 'admin_user_purchase', methods: ['GET'])]
+    public function index(
+        User $user,
+        Formatdate $formatdateService,
+        PurchaseRepository $purchaseRepository,
+        PurchaseItemRepository $purchaseItemRepository,
+        PaymentRepository $paymentRepository
+    ): Response {
+        // Récupérer le nom complet, l'email et l'ID de l'utilisateur
         $fullName = $user->getFullName();
-   // dd($fullName);
-
-   $email = $user->getEmail();
-      //dd($email);
         $userId = $user->getId();
-       // dd($userId);
-     $listpurchaseItem = $purchaseRepository->findAllPurchaseUser($email);
-    // dd($listpurchaseItem);
-    $unPayedPurchaseItemIdArray = $purchaseRepository->findPurchaseItemIdByStatus($email);
-    //dd($unPayedPurchaseItemIdArray);
-    // Vérifie si le tableau $unPayedPurchaseItemIdArray n'est pas vide avant d'y accéder
-    if (!empty($unPayedPurchaseItemIdArray)) {
-        $unPayedPurchaseItemId = $unPayedPurchaseItemIdArray[0]['purchaseItemId'];
-    } else {
-        $unPayedPurchaseItemId = null;
-    }
-    
-    // Make sure to check if $unPayedPurchaseItemIdArray is not empty before accessing its elements
-    if (!empty($unPayedPurchaseItemIdArray)) {
-        $unPayedPurchaseItemId = $unPayedPurchaseItemIdArray[0]['purchaseItemId'];
-    } else {
-        $unPayedPurchaseItemId = null;
-    }
-    //dd($unPayedPurchaseItemId);
-    
+        $email = $user->getEmail();
 
+        // Récupérer les achats et les items liés à cet utilisateur
+        $listpurchaseItem = $purchaseRepository->findAllPurchaseUser($email);
 
-            // Tableau regroupé
-            $groupedItems = [];
+        // Vérifier si l'utilisateur n'a pas encore de commandes
+        if (empty($listpurchaseItem)) {
+            $this->addFlash('info', 'Cet utilisateur n\'a pas encore effectué d\'achat.');
+            return $this->redirectToRoute('admin_user_index');
+        }
 
-            foreach ($listpurchaseItem as $item) {
-                $activityId = $item['activityId'];
+        // Récupérer les items non payés
+        $unPayedPurchaseItemIdArray = $purchaseRepository->findPurchaseItemIdByStatus($email);
+        $unPayedPurchaseItemId = !empty($unPayedPurchaseItemIdArray) ? $unPayedPurchaseItemIdArray[0]['purchaseItemId'] : null;
 
-                if (!isset($groupedItems[$activityId])) {
+        // Récupérer les activityIds uniques
+        $activityIds = array_unique(array_column($listpurchaseItem, 'activityId'));
 
-                       // Format the dates
-                       $formattedStartDate = $formatdateService->formatCustomDate($item['start']);
-                       $formattedEndDate = $formatdateService->formatCustomDate($item['end']);
+        // Récupérer les détails des achats et paiements
+        $results = $purchaseItemRepository->findDetailActivityIds($activityIds);
+        $resultsPayment = $paymentRepository->getDetailPaymentByActivityUserIds($activityIds, $userId);
 
-
-                    $groupedItems[$activityId] = [
-                        'activityId' => $activityId,
-                        'start' => $formattedStartDate,
-                        'end' => $formattedEndDate,
-                        'title' => $item['title'],
-                        'fullName' => $item['fullName'],
-                        'activityPrice' => $item['activityPrice'],
-                        'quantity' => $item['quantity'],
-                        'total' => $item['total'],
-                        'status' => $item['status'],
-                        'purchaseId' => $item['purchaseId'],
-                        'userId' => $item['userId'],
-                        'purchaseItemId' => $item['purchaseItemId'],
-                        'unPayedPurchaseItemId' => $unPayedPurchaseItemId,
-                       
-                    ];
+        // Calculer la somme des paiements par activityId
+        $paymentsByActivityId = [];
+        foreach ($resultsPayment as $payment) {
+            if ($payment['userId'] === $userId) {
+                $activityId = $payment['activityId'];
+                $value = floatval($payment['value']);
+                if (!isset($paymentsByActivityId[$activityId])) {
+                    $paymentsByActivityId[$activityId] = 0;
                 }
+                $paymentsByActivityId[$activityId] += $value;
+            }
+        }
 
-               
-
-                $groupedItems[$activityId]['quantity'] += $item['quantity'];
-               // dd($groupedItems);
-                $groupedItems[$activityId]['total'] += $item['total'];
-               // dd($groupedItems);
-
-               // Vérification du statut
-                if ($item['status'] === 'PENDING') {
-                    $groupedItems[$activityId]['status'] = 'PENDING';
+        // Calculer le total à payer par activityId
+        $totalsToPayByActivityId = [];
+        foreach ($results as $purchaseItem) {
+            if ($purchaseItem['userId'] === $userId) {
+                $activityId = $purchaseItem['activityId'];
+                $total = $purchaseItem['total'] / 100; // Diviser par 100 pour obtenir la valeur en euros
+                if (!isset($totalsToPayByActivityId[$activityId])) {
+                    $totalsToPayByActivityId[$activityId] = 0;
                 }
+                $totalsToPayByActivityId[$activityId] += $total;
+            }
+        }
+
+        // Calculer le reste à payer pour chaque activité
+        $remainingToPay = [];
+        foreach ($totalsToPayByActivityId as $activityId => $totalToPay) {
+            $totalPayment = $paymentsByActivityId[$activityId] ?? 0;
+            $remainingToPay[$activityId] = $totalToPay - $totalPayment;
+        }
+
+        // Regrouper les éléments par activité
+        $groupedItems = [];
+        foreach ($listpurchaseItem as $item) {
+            $activityId = $item['activityId'];
+
+            if (!isset($groupedItems[$activityId])) {
+                $groupedItems[$activityId] = [
+                    'activityId' => $activityId,
+                    'start' => $formatdateService->formatCustomDate($item['start']),
+                    'end' => $formatdateService->formatCustomDate($item['end']),
+                    'title' => $item['title'],
+                    'fullName' => $item['fullName'],
+                    'activityPrice' => $item['activityPrice'],
+                    'quantity' => 0,
+                    'total' => 0,
+                    'status' => $item['status'],
+                    'purchaseId' => $item['purchaseId'],
+                    'userId' => $item['userId'],
+                    'purchaseItemId' => $item['purchaseItemId'],
+                    'unPayedPurchaseItemId' => $unPayedPurchaseItemId,
+                ];
             }
 
-            // Transformer le tableau associatif en un tableau indexé
-            $groupedItems = array_values($groupedItems);
-           // dd($groupedItems);
-       
+            $groupedItems[$activityId]['quantity'] += $item['quantity'];
+            $groupedItems[$activityId]['total'] += $item['total'];
 
-         
+            if ($item['status'] === 'PENDING') {
+                $groupedItems[$activityId]['status'] = 'PENDING';
+            }
+        }
 
+        // Ajouter le reste à payer dans la structure finale
+        $formattedGroupedItems = [];
+        foreach ($groupedItems as $activityId => $activityData) {
+            $remainingAmount = $remainingToPay[$activityId] ?? 0;
+            $activityData['restToPay'] = $remainingAmount;
+            $formattedGroupedItems[] = $activityData;
+        }
 
+        return $this->render('admin/admin_user/show/purchaseuseridall.html.twig', [
+            'formattedGroupedItems' => $formattedGroupedItems,
+            'totalActivities' => count($formattedGroupedItems),
+            'fullName' => $fullName,
+        ]);
+    }
 
-        
-            return $this->render('admin/admin_user/show/purchaseuseridall.html.twig', [
-                'fullname' => $fullName,
-                'groupedItems' => $groupedItems,
+    #[Route('admin/purchase/user/{id}/{activityId}', name: 'admin_user_purchase_byActivity', methods: ['GET'])]
+    public function purchaseActivity(User $user, int $id, Formatdate $formatdateService, PurchaseRepository $purchaseRepository): Response
+    {
+        $fullName = $user->getFullName();
+        $email = $user->getEmail();
+        $userId = $user->getId();
 
-            ]);
-        
+        $listpurchaseItem = $purchaseRepository->findAllPurchaseUser($email);
+        $unPayedPurchaseItemIdArray = $purchaseRepository->findPurchaseItemIdByStatus($email);
+        $unPayedPurchaseItemId = !empty($unPayedPurchaseItemIdArray) ? $unPayedPurchaseItemIdArray[0]['purchaseItemId'] : null;
 
+        // Regrouper les éléments par activité
+        $groupedItems = [];
+        foreach ($listpurchaseItem as $item) {
+            $activityId = $item['activityId'];
+            if (!isset($groupedItems[$activityId])) {
+                $groupedItems[$activityId] = [
+                    'activityId' => $activityId,
+                    'start' => $formatdateService->formatCustomDate($item['start']),
+                    'end' => $formatdateService->formatCustomDate($item['end']),
+                    'title' => $item['title'],
+                    'fullName' => $item['fullName'],
+                    'activityPrice' => $item['activityPrice'],
+                    'quantity' => 0,
+                    'total' => 0,
+                    'status' => $item['status'],
+                    'purchaseId' => $item['purchaseId'],
+                    'userId' => $item['userId'],
+                    'purchaseItemId' => $item['purchaseItemId'],
+                    'unPayedPurchaseItemId' => $unPayedPurchaseItemId,
+                ];
+            }
+
+            $groupedItems[$activityId]['quantity'] += $item['quantity'];
+            $groupedItems[$activityId]['total'] += $item['total'];
+
+            if ($item['status'] === 'PENDING') {
+                $groupedItems[$activityId]['status'] = 'PENDING';
+            }
+        }
+
+        $groupedItems = array_values($groupedItems);
+
+        return $this->render('admin/admin_user/show_purchase.html.twig', [
+            'fullname' => $fullName,
+            'groupedItems' => $groupedItems,
+        ]);
+    }
 }
-}
-

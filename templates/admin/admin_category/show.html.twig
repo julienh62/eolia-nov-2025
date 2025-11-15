@@ -8,9 +8,9 @@
     <table class="tableau">
         <tbody>
             <tr> 
-                    <th class="colonnetableau">{{ category.title }}</th>
+                    <th class="colonnetableau">{{ category.titleCategory }}</th>
                      <td>
-                        <img src="{{ asset('uploads/images/' ~ category.image) }}" alt="Image">
+                        <img class="showimg" src="{{ asset('uploads/images/' ~ category.image) }}" alt="Image">
                      </td>  
             </tr>
         </tbody>
@@ -27,8 +27,8 @@
                 <img src="{{ asset('uploads/images/' ~ category.image) }}" alt="Image">  </td>  
                       </tr>
             <tr>
-                <th class="colonnetableau">Title</th>
-                <td>{{ category.title }}</td>
+                <th class="colonnetableau">Nom de la catégorie</th>
+                <td>{{ category.titleCategory }}</td>
             </tr>
            
            

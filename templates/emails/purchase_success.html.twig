@@ -1,44 +1,63 @@
-<h1> Votre commande n° {{ purchase.id  }} est bien enregistrée et payée </h1>
-
- <p> Merci à vous {{ user.fullName }} </p>
-<table>
-  <thead>
-    <th> Activité </th>
-    <th> Quantité  </th>
-    <th> Prix.Unitaire  </th>
-    <th>  Total </th>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de commande</title>
+</head>
+<body>
     
-  </thead>
-
-  <tbody>
-     {% for item in purchase.purchaseItems %}
-       <tr>
+    <tableau class="tableau">
+        <tr>
+            <td>
+                <h1>Votre commande n° {{ purchase.id|default('—') }} est confirmée !</h1>
+                <p>Merci à vous, <strong>{{ user.fullName|default('Cher client') }}</strong> </p>
+            </td>
+        </tr>
         
-          <td> {{ item.activityName }}  </td>
-         <td> {{ item.quantity }}  </td>
-         <td> {{ item.activityPrice / 100 }} € </td>
-         <td> {{ item.total / 100  }}  € </td>
-            
-       </tr>
-      {% endfor %}
-  </tbody>
+        <tr>
+            <td>
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Activité</th>
+                            <th>Quantité</th>
+                            <th>Prix Unitaire</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in purchase.purchaseItems %}
+                        <tr>
+                            <td>{{ item.activityName|default('—') }}</td>
+                            <td>{{ item.quantity|default(1) }}</td>
+                            <td>{{ (item.activityPrice / 100)|default(0) }} €</td>
+                            <td>{{ (item.total / 100)|default(0) }} €</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Total</td>
+                            <td>Date et heure de début</td>
+                            <td>Date et heure de fin</td>
+                        </tr>
+                        <tr>
+                            <td><strong>{{ (purchase.total / 100)|default(0) }} €</strong></td>
+                            <td>{{ start|date('Y-m-d H:i:s')|default('—') }}</td>
+                            <td>{{ end|date('Y-m-d H:i:s')|default('—') }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>
+                <p>📞 Besoin d’aide ? Contactez-nous à <a href="mailto:support@127.0.0.1:8000">support@127.0.0.1:8000</a></p>
+            </td>
+        </tr>
+    </table>
 
-  <tfoot>  
-   
-
-  <tr>
-    <th>Total</th>
-    <th>Date et heure début de la séance</th>
-    <th>Date et heure fin de la séance</th>
-  </tr>
-  <tr>
-    <td>{{ purchase.total / 100 }} € </td>
-    <td> {{ start|date('Y-m-d H:i:s') }} </td>
-    <td>{{ end|date('Y-m-d H:i:s') }} </td>
-  </tr>
-
-
-
-
-  </tfoot>
-</table>
+</body>
+</html>

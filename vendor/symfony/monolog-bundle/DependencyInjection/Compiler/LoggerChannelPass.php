@@ -133,7 +133,7 @@ class LoggerChannelPass implements CompilerPassInterface
     }
 
     /**
-     * Créer  logger from the monolog.logger_prototype
+     * Create new logger from the monolog.logger_prototype
      *
      * @return void
      */

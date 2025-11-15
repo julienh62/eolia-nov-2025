@@ -3,6 +3,8 @@ namespace App\Service;
 
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
+
 
 
 class SendMailService{
@@ -32,11 +34,15 @@ class SendMailService{
     {
           //on crée le mail
         $email = (new TemplatedEmail())
-            ->from($from)
+            ->from(new Address('basenautique@jereservemonactivite.fr', "Base Nautique")) 
             ->to($to)
             ->subject($subject)
             ->htmlTemplate("emails/$template.html.twig")
             ->context($context);
+
+                // Forcer l'encodage  pour éviter le quoted-printable
+            $email->getHeaders()->addTextHeader('Content-Transfer-Encoding', 'base64');
+
 
         //on envoie le mail
         $this->mailer->send($email);

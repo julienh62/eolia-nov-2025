@@ -3,57 +3,47 @@
 namespace App\Controller\Purchase;
 
 use App\Entity\User;
-use App\Entity\PurchaseItem;
-use App\Service\Formatdate;
 use App\Repository\PurchaseRepository;
+use App\Service\Formatdate;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\Security;
-use Symfony\Component\Security\Core\User\UserInterface;
-use Twig\Environment;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 
 class PurchaseListController extends AbstractController
 {
-
- 
-
-// ...
-     /**
+    /**
      * @Route("/purchase", name="app_purchase")
-     * @IsGranted ("ROLE_USER", message ="Vous devez être connecté pour  accéder vos commandes" )
+     * @IsGranted("ROLE_USER", message="Vous devez être connecté pour accéder vos commandes")
      */
-    public function index(PurchaseRepository $purchaseRepository,Formatdate $formatdateService)
+    public function index(PurchaseRepository $purchaseRepository, Formatdate $formatdateService): \Symfony\Component\HttpFoundation\Response
     {
-           //il faut verifier que le user est bien connecté
-        //grace à la classe security
-            /** @var User */
+        // Vérifier que l'utilisateur est bien connecté
+        /** @var User $user */
         $user = $this->getUser();
 
-        // Retrieve the user's full name and email
+        // Récupérer le nom complet et l'email
         $fullName = $user->getFullName();
         $email = $user->getEmail();
 
-        // Retrieve all purchase items and unpaid purchase item IDs
-        $listpurchaseItem = $purchaseRepository->findAllPurchaseUserByemail($email);
+        // Récupérer tous les achats de l'utilisateur et les IDs des éléments non payés
+        $listPurchaseItems = $purchaseRepository->findAllPurchaseUserByemail($email);
         $unPayedPurchaseItemIdArray = $purchaseRepository->findPurchaseItemIdByStatus($email);
 
-        // Check if there are any unpaid purchase items and retrieve the first one if it exists
+        // Vérifier si un élément non payé existe
         $unPayedPurchaseItemId = !empty($unPayedPurchaseItemIdArray) ? $unPayedPurchaseItemIdArray[0]['purchaseItemId'] : null;
 
-        // Grouped items array
+        // Tableau pour regrouper les items par activité
         $groupedItems = [];
 
-        foreach ($listpurchaseItem as $item) {
+        foreach ($listPurchaseItems as $item) {
             $activityId = $item['activityId'];
 
             if (!isset($groupedItems[$activityId])) {
-                // Format the dates
+                // Formater les dates
                 $formattedStartDate = $formatdateService->formatCustomDate($item['start']);
                 $formattedEndDate = $formatdateService->formatCustomDate($item['end']);
 
-                // Initialize the grouped item with correct default values
+                // Initialiser l'élément regroupé
                 $groupedItems[$activityId] = [
                     'activityId' => $activityId,
                     'start' => $formattedStartDate,
@@ -61,8 +51,8 @@ class PurchaseListController extends AbstractController
                     'title' => $item['title'],
                     'fullName' => $item['fullName'],
                     'activityPrice' => $item['activityPrice'],
-                    'quantity' => 0, // Initialize quantity to 0
-                    'total' => 0, // Initialize total to 0
+                    'quantity' => 0,
+                    'total' => 0,
                     'status' => $item['status'],
                     'purchaseId' => $item['purchaseId'],
                     'userId' => $item['userId'],
@@ -71,32 +61,23 @@ class PurchaseListController extends AbstractController
                 ];
             }
 
-            // Aggregate quantities and totals
+            // Additionner les quantités et les totaux
             $groupedItems[$activityId]['quantity'] += $item['quantity'];
             $groupedItems[$activityId]['total'] += $item['total'];
 
-            // Check and set the status to 'PENDING' if any item has this status
+            // Vérification du statut
             if ($item['status'] === 'PENDING') {
                 $groupedItems[$activityId]['status'] = 'PENDING';
             }
         }
 
-        // Convert the associative array to an indexed array
+        // Transformer en tableau indexé pour Twig
         $groupedItems = array_values($groupedItems);
 
-        // Render the template with the grouped items and full name
+        // Renvoyer les données à la vue
         return $this->render('purchase/index.html.twig', [
             'fullname' => $fullName,
             'groupedItems' => $groupedItems,
         ]);
-
-
-    // ...
+    }
 }
-
-
-
-
-
-}
-

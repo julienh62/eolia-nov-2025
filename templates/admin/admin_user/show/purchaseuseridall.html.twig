@@ -2,162 +2,95 @@
 {% block title %}Hello Allusershow!{% endblock %}
 {% block body %}
 
+   <div class="purchasedesktop">
+  <h1>Les commandes de {{fullName}} </h1>
+   {% if formattedGroupedItems is empty %}
+       <p>Aucune commande disponible.</p>
+   {% else %}
+       {% for item in formattedGroupedItems %}
+           <table class="tableau">
+               <thead>
+                   <tr>
+                       <th>Titre</th>
+                       <th>Quantité</th>
+                       <th>Début de la séance</th>
+                       <th>Fin de la séance</th>
+                       <th>Prix unitaire</th>
+                       <th>Total</th>
+                       <th>Solde</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   <tr>
+                       <td>{{ item.title }}</td>
+                       <td>{{ item.quantity }}</td>
+                       <td>{{ item.start }}</td>
+                       <td>{{ item.end }}</td>
+                       <td>{{ item.activityPrice / 100 }} €</td>
+                       <td>{{ item.quantity * item.activityPrice / 100 }} €</td>
+                       <td>{{ item.restToPay }} €</td>
+                   </tr>
+                   <tr>
+                       <td colspan="7" class="actions">
+                           {% if item.restToPay <= 0 %}
+                               <p>Tout est payé</p>
+                           {% else %}
+                               <a href="{{ path('admin_calendar_show_lien_paiement', {'purchaseItemId': item.unPayedPurchaseItemId, 'userId': item.userId}) }}">Lien de paiement</a> |
+                               <a href="{{ path('add_payment_solde', {'purchaseItemId': item.purchaseItemId ,  'restToPay': item.restToPay }) }}">Payer</a>
+                           {% endif %}
+                           | <a href="{{ path('edit_purchase_item_quantity', {'id': item.purchaseItemId, 'activityId': item.activityId }) }}">Modifier Quantité</a>
+                       </td>
+                   </tr>
+                   <tr>
+                       <td colspan="7" class="actions">
+                           <a href="{{ path('app_purchase_item_update', {'id': item.purchaseItemId}) }}">Modifier Date</a> |
+                           <a href="{{ path('admin_allPayments_show', {'purchaseId': item.purchaseItemId, 'userId': item.userId}) }}" class="bouton-paiement">Voir Paiements</a> |
+                           <a href="{{ path('delete_purchaseitem', {'id': item.purchaseItemId}) }}" data-confirm="Êtes-vous sûr de vouloir supprimer ?">Supprimer</a>
+                       </td>
+                   </tr>
+               </tbody>
+           </table>
+       {% endfor %}
+   {% endif %}
+   </div>
 
- <main class="container">
-    
-                                
-      <div class ="purchasedesktop">
-        <h1>Les commandes de {{ fullname }}</h1>
-          <table class="tableau">
-                <thead>
-                  <tr>
+   <div class="purchasemobil">
+       <h1>Mes commandes</h1>
+       {% for item in formattedGroupedItems %}
+           <p class="item-mobile">Activité</p>
+           <p class="datatitem">{{ item.title }}</p>
 
-                      <th>Titre  </th>
-              
-                      <th>Quantité  </th>
+           <p class="item-mobile">Date de début</p>
+           <p class="datatitem">{{ item.start }}</p>
 
-                      <th>Début de la séance</th>
-              
-                      <th>Fin de la séance</th>
-                    
-                      <th>Total </th>
+           <p class="item-mobile">Date de fin</p>
+           <p class="datatitem">{{ item.end }}</p>
 
-                      {# <th> Status </th>  #}
+           <p class="item-mobile">Unité</p>
+           <p class="datatitem">{{ item.quantity }}</p>
 
-                
+           <p class="datatitem">
+               {% if item.restToPay <= 0 %}
+                   <p>Tout est payé</p>
+               {% else %}
+                   <a href="{{ path('add_payment', {'purchaseItemId': item.purchaseItemId}) }}">Payer</a>
+               {% endif %}
+           </p>
 
-                      <th>Action</th>
+           <p class="item-mobile">
+               <a href="{{ path('edit_purchase_item_quantity', {'id': item.purchaseItemId, 'activityId': item.activityId}) }}">Changer quantité</a>
+           </p>
 
-                         <th>Modifier</th>
+           <p class="item-mobile">
+               <a href="{{ path('app_purchase_item_update', {'id': item.purchaseItemId}) }}">Changer date</a>
+           </p>
 
-                         <th>Modifier</th>
+           <p class="item-mobile">
+               <a href="{{ path('admin_allPayments_show', {'purchaseId': item.purchaseItemId, 'userId': item.userId}) }}" class="bouton-paiement">Les paiements</a>
+           </p>
 
-                      {#  <th>PurchaseItemId</th> #}
-
-                      <th>Action</th>
-
-                      <th>Action </th>
-
-                       <th>Action </th>
-
-                  </tr>
-                </thead>
-      
-                               {# {{ dump(purchases) }} #}
-
-          
-                {% for item in groupedItems %} 
-                          <tr>
-                            <td>{{ item.title }}</td>
-                            <td>{{ item.quantity }}</td>
-                           
-
-                                      
-                         {#  <td>{{ item.calendarIds }}</td>#}
-                            <td>{{ item.start }}</td>
-                            <td>{{ item.end }}</td>
-                            <td>{{ item.quantity * item.activityPrice /100 }} €</td>
-                            {#  <td>{{ item.status }}  #}
-                           <td>     {% if  item.status  == 'PENDING' %}
-                              <a href="{{ path('admin_calendar_show_lien_paiement', {'purchaseItemId': item.unPayedPurchaseItemId, 'userId': item.userId}) }}"
-                               >Lien de paiement </a>  
-                        {% elseif item.status == 'PAID' %}
-                            <p>Tout est payé </p>
-                        {% endif %}
-                        </td> 
-                          {#  <td>{{ purchase.created_at }}</td>#}
-                              <td>      
-                                 {% if  item.status  == 'PENDING' %}
-                                    <a href="{{ path('add_payment', {'purchaseItemId': item.purchaseItemId}) }}">Payer</a>
-                                {% endif %}
-                          </td>
-
-                          
-                      {#     <td>{{ purchase.id }}</td> #}
-
-                            <td>  
-                                <a href="{{ path('edit_purchase_item_quantity', {'id': item.purchaseItemId, 'activityId': item.activityId }) }}">Quantité </a> 
-                              </td>
-                                   <td>
-                                  <a href="{{ path('app_purchase_item_update', {'id': item.purchaseItemId}) }}">Date</a>
-                              </td>
-                              <td>
-                                  <a href="{{ path('admin_allPayments_show', {'purchaseId': item.purchaseItemId, 'userId':item.userId}) }}" class="bouton-paiement">Les paiements</a>
-                              </td>
-
-                            
-                       
-                            <td><a href="{{ path('delete_purchaseitem', {'id':item.purchaseItemId} ) }}" data-confirm="Êtes-vous sûr de vouloir supprimer la commande de cet utilisateur?">Supprimer </a></td>
-         
-                          </tr>
-                {% endfor %}
-        
-          </table>
-      </div>  
-     <div>
-
-
-
-
-</div>
-
-    <div class ="purchasemobil">
-      <h1>Mes commandes</h1>
-
-              
-                 {% for item in groupedItems %} 
-              
-                    <p class="item-mobile">Activité</p>
-                    <p class="datatitem">{{ item.title  }}</p>
-              
-                    <p class="item-mobile">Date de début</p>
-                    <p class="datatitem">{{ item.start  }}</p>
-              
-                    <p class="item-mobile">Date de fin</h3>
-                    <p class="datatitem">{{ item.end }}</p>
-              
-                    <p class="item-mobile">Unité</h3>
-                    <p class="datatitem">{{ item.quantity }}</p>
-            
-                    <p class="datatitem">
-                         {% if  item.status  == 'PENDING' %}
-                             <a href="{{ path('add_payment', {'purchaseItemId': item.purchaseItemId}) }}">Payer</a>
-                         {% endif %}
-                    </p>
-
-                     <p class="item-mobile">
-                         {% if  item.status  == 'PENDING' %}
-                              <a href="{{ path('admin_calendar_show_lien_paiement', {'purchaseItemId': item.unPayedPurchaseItemId, 'userId': item.userId}) }}"
-                               >Lien de paiement </a> 
-                         {% elseif item.status == 'PAID' %}
-                            <p class="datatitem" >Tout est payé </p>
-                         {% endif %}
-                     </p>        
-
-                 {#    <p class="item-mobile">Status</p>
-                    <p class="datatitem">{{ item.status }}</p> #}
-
-                   <p class="item-mobile">
-                          <a href="{{ path('edit_purchase_item_quantity', {'id': item.purchaseItemId, 'activityId': item.activityId}) }}">Modifier quantité</a>
-                     </p>     
-                    <p  class="item-mobile">
-                          <a href="{{ path('app_purchase_item_update', {'id': item.purchaseItemId}) }}">Modifier date</a>
-                    </p>
-                    <p  class="item-mobile">
-                        <a href="{{ path('admin_allPayments_show', {'purchaseId': item.purchaseItemId, 'userId':item.userId}) }}" class="bouton-paiement"> Les paiements</a>
-                      </p>
-
-                             
-                    <hr>   
-
-
-                {%  endfor %}
-
-
-            
-      </div>  
-</main>
-
-
+           <hr>
+       {% endfor %}
+   </div>
 
 {% endblock %}

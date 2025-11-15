@@ -9,11 +9,13 @@
 		Nom de l'utilisateur;  
 		{{ user.fullName }}
 	</h1>
+	 <h2>Téléphone:
+	   {{ user.phone|format_phone  }} </h2>
 	<h2>E-mail:
 		{{ user.email  }}</h2>
 	
  <h3> 
-                   <a href="{{ path('admin_user_purchase', { 'id': user.id }) }}">Afficher commandes utilisateur</a></h3>
+                   <a href="{{ path('admin_user_purchase', { 'user': user.id }) }}">Afficher commandes utilisateur</a></h3>
 
 	{#}
 	<div class="action">

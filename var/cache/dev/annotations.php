@@ -70,6 +70,8 @@ return [[
 '[C]App%5CController%5CAbstractAgendaController%23renderAgendaByCategory' => 1,
 'App%5CController%5CAbstractAgendaController%24eventService' => 0,
 '[C]App%5CController%5CAbstractAgendaController%24eventService' => 1,
+'App%5CController%5CAbstractAgendaController%24calendarRepository' => 0,
+'[C]App%5CController%5CAbstractAgendaController%24calendarRepository' => 1,
 'App%5CController%5CActivitieController' => 0,
 '[C]App%5CController%5CActivitieController' => 1,
 'App%5CController%5CActivitieController%23index' => 0,
@@ -96,10 +98,8 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminAgendaController%24serializer' => 1,
 'App%5CController%5CAdmin%5CAdminAgendaDetailController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminAgendaDetailController' => 1,
-'App%5CController%5CAdmin%5CAdminAgendaDetailController%23showusercalendarpurchase' => 0,
-'[C]App%5CController%5CAdmin%5CAdminAgendaDetailController%23showusercalendarpurchase' => 1,
-'App%5CController%5CAdmin%5CAdminAgendaDetailController%23calendarshowlistuserpurchase' => 0,
-'[C]App%5CController%5CAdmin%5CAdminAgendaDetailController%23calendarshowlistuserpurchase' => 1,
+'App%5CController%5CAdmin%5CAdminAgendaDetailController%23showUserCalendarPurchase' => 0,
+'[C]App%5CController%5CAdmin%5CAdminAgendaDetailController%23showUserCalendarPurchase' => 1,
 'App%5CController%5CAdmin%5CAdminCalendarAddUserController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminCalendarAddUserController' => 1,
 'App%5CController%5CAdmin%5CAdminCalendarAddUserController%23__construct' => 0,
@@ -162,12 +162,18 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminCategorySettingController%23edit' => 1,
 'App%5CController%5CAdmin%5CAdminCategorySettingController%23delete' => 0,
 '[C]App%5CController%5CAdmin%5CAdminCategorySettingController%23delete' => 1,
+'App%5CController%5CAdmin%5CAdminModeEmploiController' => 0,
+'[C]App%5CController%5CAdmin%5CAdminModeEmploiController' => 1,
+'App%5CController%5CAdmin%5CAdminModeEmploiController%23index' => 0,
+'[C]App%5CController%5CAdmin%5CAdminModeEmploiController%23index' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentController' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController%23__construct' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentController%23__construct' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController%23index' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentController%23index' => 1,
+'App%5CController%5CAdmin%5CAdminPaymentController%23addPaymentSolde' => 0,
+'[C]App%5CController%5CAdmin%5CAdminPaymentController%23addPaymentSolde' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController%23addPayment' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentController%23addPayment' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController%23showPayments' => 0,
@@ -176,6 +182,8 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminPaymentController%23showAllPayments' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentController%24paymentService' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentController%24paymentService' => 1,
+'App%5CController%5CAdmin%5CAdminPaymentController%24entityManager' => 0,
+'[C]App%5CController%5CAdmin%5CAdminPaymentController%24entityManager' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentFilterController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPaymentFilterController' => 1,
 'App%5CController%5CAdmin%5CAdminPaymentFilterController%23index' => 0,
@@ -188,6 +196,8 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminPurchaseUserController' => 1,
 'App%5CController%5CAdmin%5CAdminPurchaseUserController%23index' => 0,
 '[C]App%5CController%5CAdmin%5CAdminPurchaseUserController%23index' => 1,
+'App%5CController%5CAdmin%5CAdminPurchaseUserController%23purchaseActivity' => 0,
+'[C]App%5CController%5CAdmin%5CAdminPurchaseUserController%23purchaseActivity' => 1,
 'App%5CController%5CAdmin%5CAdminStaffController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminStaffController' => 1,
 'App%5CController%5CAdmin%5CAdminStaffController%23index' => 0,
@@ -250,6 +260,8 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminUserController%23delete' => 1,
 'App%5CController%5CAdmin%5CAdminUserController%24sendMailService' => 0,
 '[C]App%5CController%5CAdmin%5CAdminUserController%24sendMailService' => 1,
+'App%5CController%5CAdmin%5CAdminUserController%24passwordEncoder' => 0,
+'[C]App%5CController%5CAdmin%5CAdminUserController%24passwordEncoder' => 1,
 'App%5CController%5CAdmin%5CAdminUserShowController' => 0,
 '[C]App%5CController%5CAdmin%5CAdminUserShowController' => 1,
 'App%5CController%5CAdmin%5CAdminUserShowController%23index' => 0,
@@ -260,14 +272,20 @@ return [[
 '[C]App%5CController%5CAdmin%5CAdminUserShowController%23showUserId' => 1,
 'App%5CController%5CAdmin%5CAdminUserShowController%23SendLienPayment' => 0,
 '[C]App%5CController%5CAdmin%5CAdminUserShowController%23SendLienPayment' => 1,
+'App%5CController%5CAdmin%5CAdminUserShowController%23showUserAllId' => 0,
+'[C]App%5CController%5CAdmin%5CAdminUserShowController%23showUserAllId' => 1,
 'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController' => 0,
 '[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController' => 1,
+'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23isStockValid' => 0,
+'[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23isStockValid' => 1,
 'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23index' => 0,
 '[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23index' => 1,
-'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23increaseQuantity' => 0,
-'[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23increaseQuantity' => 1,
+'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23editPurchaseItem' => 0,
+'[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23editPurchaseItem' => 1,
 'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23show' => 0,
 '[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23show' => 1,
+'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23update' => 0,
+'[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23update' => 1,
 'App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23delete' => 0,
 '[C]App%5CController%5CAdmin%5CPurchaseItem%5CPurchaseItemController%23delete' => 1,
 'App%5CController%5CAgendaByCategoryController' => 0,
@@ -280,8 +298,6 @@ return [[
 '[C]App%5CController%5CAgendaController%23index' => 1,
 'App%5CController%5CCalendarController' => 0,
 '[C]App%5CController%5CCalendarController' => 1,
-'App%5CController%5CCalendarController%23index' => 0,
-'[C]App%5CController%5CCalendarController%23index' => 1,
 'App%5CController%5CCalendarController%23filterPrice' => 0,
 '[C]App%5CController%5CCalendarController%23filterPrice' => 1,
 'App%5CController%5CCartController' => 0,
@@ -312,13 +328,21 @@ return [[
 '[C]App%5CController%5CHomeController%23index' => 1,
 'App%5CController%5CHomeController%23presentation' => 0,
 '[C]App%5CController%5CHomeController%23presentation' => 1,
+'App%5CController%5CModeEmploiController' => 0,
+'[C]App%5CController%5CModeEmploiController' => 1,
+'App%5CController%5CModeEmploiController%23index' => 0,
+'[C]App%5CController%5CModeEmploiController%23index' => 1,
+'App%5CController%5CPaymentController' => 0,
+'[C]App%5CController%5CPaymentController' => 1,
+'App%5CController%5CPaymentController%23index' => 8,
+'[C]App%5CController%5CPaymentController%23index' => 1,
 'App%5CController%5CPurchase%5CPurchaseConfirmationController' => 0,
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController' => 1,
 'App%5CController%5CPurchase%5CPurchaseConfirmationController%23__construct' => 0,
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController%23__construct' => 1,
 'App%5CController%5CPurchase%5CPurchaseConfirmationController%23verifyCartItems' => 0,
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController%23verifyCartItems' => 1,
-'App%5CController%5CPurchase%5CPurchaseConfirmationController%23confirm' => 8,
+'App%5CController%5CPurchase%5CPurchaseConfirmationController%23confirm' => 9,
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController%23confirm' => 1,
 'App%5CController%5CPurchase%5CPurchaseConfirmationController%24cartService' => 0,
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController%24cartService' => 1,
@@ -330,16 +354,24 @@ return [[
 '[C]App%5CController%5CPurchase%5CPurchaseConfirmationController%24security' => 1,
 'App%5CController%5CPurchase%5CPurchaseListController' => 0,
 '[C]App%5CController%5CPurchase%5CPurchaseListController' => 1,
-'App%5CController%5CPurchase%5CPurchaseListController%23index' => 9,
+'App%5CController%5CPurchase%5CPurchaseListController%23index' => 10,
 '[C]App%5CController%5CPurchase%5CPurchaseListController%23index' => 1,
 'App%5CController%5CPurchase%5CPurchasePaymentController' => 0,
 '[C]App%5CController%5CPurchase%5CPurchasePaymentController' => 1,
-'App%5CController%5CPurchase%5CPurchasePaymentController%23showCardForm' => 10,
+'App%5CController%5CPurchase%5CPurchasePaymentController%23__construct' => 0,
+'[C]App%5CController%5CPurchase%5CPurchasePaymentController%23__construct' => 1,
+'App%5CController%5CPurchase%5CPurchasePaymentController%23showCardForm' => 11,
 '[C]App%5CController%5CPurchase%5CPurchasePaymentController%23showCardForm' => 1,
+'App%5CController%5CPurchase%5CPurchasePaymentController%23showCardFormLien' => 12,
+'[C]App%5CController%5CPurchase%5CPurchasePaymentController%23showCardFormLien' => 1,
+'App%5CController%5CPurchase%5CPurchasePaymentController%24security' => 0,
+'[C]App%5CController%5CPurchase%5CPurchasePaymentController%24security' => 1,
 'App%5CController%5CPurchase%5CPurchasePaymentSuccessController' => 0,
 '[C]App%5CController%5CPurchase%5CPurchasePaymentSuccessController' => 1,
-'App%5CController%5CPurchase%5CPurchasePaymentSuccessController%23success' => 11,
+'App%5CController%5CPurchase%5CPurchasePaymentSuccessController%23success' => 13,
 '[C]App%5CController%5CPurchase%5CPurchasePaymentSuccessController%23success' => 1,
+'App%5CController%5CPurchase%5CPurchasePaymentSuccessController%23successLien' => 14,
+'[C]App%5CController%5CPurchase%5CPurchasePaymentSuccessController%23successLien' => 1,
 'App%5CController%5CRegistrationController' => 0,
 '[C]App%5CController%5CRegistrationController' => 1,
 'App%5CController%5CRegistrationController%23register' => 0,
@@ -356,6 +388,8 @@ return [[
 '[C]App%5CController%5CSecurityController%23index' => 1,
 'App%5CController%5CSecurityController%23resetPass' => 0,
 '[C]App%5CController%5CSecurityController%23resetPass' => 1,
+'App%5CController%5CSecurityController%23accessDenied' => 0,
+'[C]App%5CController%5CSecurityController%23accessDenied' => 1,
 'App%5CController%5CStaffScheduleSettingController' => 0,
 '[C]App%5CController%5CStaffScheduleSettingController' => 1,
 'App%5CController%5CStaffScheduleSettingController%23index' => 0,
@@ -364,12 +398,22 @@ return [[
 '[C]App%5CController%5CStaffScheduleSettingController%23new' => 1,
 'App%5CEntity%5CActivity' => 0,
 '[C]App%5CEntity%5CActivity' => 1,
+'App%5CEntity%5CActivity%23__construct' => 0,
+'[C]App%5CEntity%5CActivity%23__construct' => 1,
 'App%5CEntity%5CActivity%23__toString' => 0,
 '[C]App%5CEntity%5CActivity%23__toString' => 1,
+'App%5CEntity%5CActivity%23incrementStock' => 0,
+'[C]App%5CEntity%5CActivity%23incrementStock' => 1,
+'App%5CEntity%5CActivity%23decrementStock' => 0,
+'[C]App%5CEntity%5CActivity%23decrementStock' => 1,
 'App%5CEntity%5CActivity%23getStock' => 0,
 '[C]App%5CEntity%5CActivity%23getStock' => 1,
 'App%5CEntity%5CActivity%23setStock' => 0,
 '[C]App%5CEntity%5CActivity%23setStock' => 1,
+'App%5CEntity%5CActivity%23getCategory' => 0,
+'[C]App%5CEntity%5CActivity%23getCategory' => 1,
+'App%5CEntity%5CActivity%23setCategory' => 0,
+'[C]App%5CEntity%5CActivity%23setCategory' => 1,
 'App%5CEntity%5CActivity%23getDefaultPrice' => 0,
 '[C]App%5CEntity%5CActivity%23getDefaultPrice' => 1,
 'App%5CEntity%5CActivity%23getPrice' => 0,
@@ -396,18 +440,16 @@ return [[
 '[C]App%5CEntity%5CActivity%23addTide' => 1,
 'App%5CEntity%5CActivity%23removeTide' => 0,
 '[C]App%5CEntity%5CActivity%23removeTide' => 1,
-'App%5CEntity%5CCalendar%23__construct' => 0,
-'[C]App%5CEntity%5CCalendar%23__construct' => 1,
+'App%5CEntity%5CActivity%23getStart' => 0,
+'[C]App%5CEntity%5CActivity%23getStart' => 1,
+'App%5CEntity%5CActivity%23setStart' => 0,
+'[C]App%5CEntity%5CActivity%23setStart' => 1,
 'App%5CEntity%5CCalendar%23getId' => 0,
 '[C]App%5CEntity%5CCalendar%23getId' => 1,
 'App%5CEntity%5CCalendar%23getTitle' => 0,
 '[C]App%5CEntity%5CCalendar%23getTitle' => 1,
 'App%5CEntity%5CCalendar%23setTitle' => 0,
 '[C]App%5CEntity%5CCalendar%23setTitle' => 1,
-'App%5CEntity%5CCalendar%23getStart' => 0,
-'[C]App%5CEntity%5CCalendar%23getStart' => 1,
-'App%5CEntity%5CCalendar%23setStart' => 0,
-'[C]App%5CEntity%5CCalendar%23setStart' => 1,
 'App%5CEntity%5CCalendar%23getEnd' => 0,
 '[C]App%5CEntity%5CCalendar%23getEnd' => 1,
 'App%5CEntity%5CCalendar%23setEnd' => 0,
@@ -420,18 +462,24 @@ return [[
 '[C]App%5CEntity%5CCalendar%23removeStaff' => 1,
 'App%5CEntity%5CCalendar%23getClassName' => 0,
 '[C]App%5CEntity%5CCalendar%23getClassName' => 1,
-'App%5CEntity%5CCalendar%23getCategory' => 0,
-'[C]App%5CEntity%5CCalendar%23getCategory' => 1,
-'App%5CEntity%5CCalendar%23setCategory' => 0,
-'[C]App%5CEntity%5CCalendar%23setCategory' => 1,
+'App%5CEntity%5CCalendar%23isVisible' => 0,
+'[C]App%5CEntity%5CCalendar%23isVisible' => 1,
+'App%5CEntity%5CCalendar%23setVisible' => 0,
+'[C]App%5CEntity%5CCalendar%23setVisible' => 1,
+'App%5CEntity%5CCalendar%23isAnnulation' => 0,
+'[C]App%5CEntity%5CCalendar%23isAnnulation' => 1,
+'App%5CEntity%5CCalendar%23setAnnulation' => 0,
+'[C]App%5CEntity%5CCalendar%23setAnnulation' => 1,
 'App%5CEntity%5CActivity%24stock' => 0,
 '[C]App%5CEntity%5CActivity%24stock' => 1,
 'App%5CEntity%5CActivity%24price' => 0,
 '[C]App%5CEntity%5CActivity%24price' => 1,
 'App%5CEntity%5CActivity%24modifiedPrice' => 0,
 '[C]App%5CEntity%5CActivity%24modifiedPrice' => 1,
-'App%5CEntity%5CActivity%24purchaseItems' => 12,
+'App%5CEntity%5CActivity%24purchaseItems' => 15,
 '[C]App%5CEntity%5CActivity%24purchaseItems' => 1,
+'App%5CEntity%5CActivity%24category' => 0,
+'[C]App%5CEntity%5CActivity%24category' => 1,
 'App%5CEntity%5CActivity%24users' => 0,
 '[C]App%5CEntity%5CActivity%24users' => 1,
 'App%5CEntity%5CActivity%24tides' => 0,
@@ -444,10 +492,14 @@ return [[
 '[C]App%5CEntity%5CCalendar%24start' => 1,
 'App%5CEntity%5CCalendar%24end' => 0,
 '[C]App%5CEntity%5CCalendar%24end' => 1,
-'App%5CEntity%5CCalendar%24category' => 0,
-'[C]App%5CEntity%5CCalendar%24category' => 1,
 'App%5CEntity%5CCalendar' => 0,
 '[C]App%5CEntity%5CCalendar' => 1,
+'App%5CEntity%5CCalendar%23__construct' => 0,
+'[C]App%5CEntity%5CCalendar%23__construct' => 1,
+'App%5CEntity%5CCalendar%23getStart' => 0,
+'[C]App%5CEntity%5CCalendar%23getStart' => 1,
+'App%5CEntity%5CCalendar%23setStart' => 0,
+'[C]App%5CEntity%5CCalendar%23setStart' => 1,
 'App%5CEntity%5CCalendar%23getDefaultPrice' => 0,
 '[C]App%5CEntity%5CCalendar%23getDefaultPrice' => 1,
 'App%5CEntity%5CCalendar%23getPrice' => 0,
@@ -456,18 +508,28 @@ return [[
 '[C]App%5CEntity%5CCalendar%23getModifiedPrice' => 1,
 'App%5CEntity%5CCalendar%23setModifiedPrice' => 0,
 '[C]App%5CEntity%5CCalendar%23setModifiedPrice' => 1,
+'App%5CEntity%5CCalendar%23getCategory' => 0,
+'[C]App%5CEntity%5CCalendar%23getCategory' => 1,
+'App%5CEntity%5CCalendar%23setCategory' => 0,
+'[C]App%5CEntity%5CCalendar%23setCategory' => 1,
 'App%5CEntity%5CCalendar%23getTides' => 0,
 '[C]App%5CEntity%5CCalendar%23getTides' => 1,
 'App%5CEntity%5CCalendar%23addTide' => 0,
 '[C]App%5CEntity%5CCalendar%23addTide' => 1,
 'App%5CEntity%5CCalendar%23removeTide' => 0,
 '[C]App%5CEntity%5CCalendar%23removeTide' => 1,
-'App%5CEntity%5CCalendar%24purchaseItems' => 13,
+'App%5CEntity%5CCalendar%24purchaseItems' => 16,
 '[C]App%5CEntity%5CCalendar%24purchaseItems' => 1,
 'App%5CEntity%5CCalendar%24staffs' => 0,
 '[C]App%5CEntity%5CCalendar%24staffs' => 1,
+'App%5CEntity%5CCalendar%24category' => 0,
+'[C]App%5CEntity%5CCalendar%24category' => 1,
 'App%5CEntity%5CCalendar%24tides' => 0,
 '[C]App%5CEntity%5CCalendar%24tides' => 1,
+'App%5CEntity%5CCalendar%24visible' => 0,
+'[C]App%5CEntity%5CCalendar%24visible' => 1,
+'App%5CEntity%5CCalendar%24annulation' => 0,
+'[C]App%5CEntity%5CCalendar%24annulation' => 1,
 'App%5CEntity%5CCategory' => 0,
 '[C]App%5CEntity%5CCategory' => 1,
 'App%5CEntity%5CCategory%23__toString' => 0,
@@ -506,6 +568,8 @@ return [[
 '[C]App%5CEntity%5CCategory%24categorySetting' => 1,
 'App%5CEntity%5CCategory%24calendars' => 0,
 '[C]App%5CEntity%5CCategory%24calendars' => 1,
+'App%5CEntity%5CCategory%24activities' => 0,
+'[C]App%5CEntity%5CCategory%24activities' => 1,
 'App%5CEntity%5CCategorySetting' => 0,
 '[C]App%5CEntity%5CCategorySetting' => 1,
 'App%5CEntity%5CCategorySetting%23getId' => 0,
@@ -560,6 +624,8 @@ return [[
 '[C]App%5CEntity%5CPayment%23getValue' => 1,
 'App%5CEntity%5CPayment%23setValue' => 0,
 '[C]App%5CEntity%5CPayment%23setValue' => 1,
+'App%5CEntity%5CPayment%23prePersist' => 0,
+'[C]App%5CEntity%5CPayment%23prePersist' => 1,
 'App%5CEntity%5CPayment%23getPurchaseItems' => 0,
 '[C]App%5CEntity%5CPayment%23getPurchaseItems' => 1,
 'App%5CEntity%5CPayment%23addPurchaseItem' => 0,
@@ -570,7 +636,7 @@ return [[
 '[C]App%5CEntity%5CPayment%23getCreated' => 1,
 'App%5CEntity%5CPayment%23setCreated' => 0,
 '[C]App%5CEntity%5CPayment%23setCreated' => 1,
-'App%5CEntity%5CPayment%23setDefaultCreated' => 14,
+'App%5CEntity%5CPayment%23setDefaultCreated' => 17,
 '[C]App%5CEntity%5CPayment%23setDefaultCreated' => 1,
 'App%5CEntity%5CPayment%23getTypeOfPayments' => 0,
 '[C]App%5CEntity%5CPayment%23getTypeOfPayments' => 1,
@@ -644,6 +710,10 @@ return [[
 '[C]App%5CEntity%5CPurchaseItem%23getActivity' => 1,
 'App%5CEntity%5CPurchaseItem%23setActivity' => 0,
 '[C]App%5CEntity%5CPurchaseItem%23setActivity' => 1,
+'App%5CEntity%5CPurchaseItem%23getActivityCategoryTitle' => 0,
+'[C]App%5CEntity%5CPurchaseItem%23getActivityCategoryTitle' => 1,
+'App%5CEntity%5CPurchaseItem%23setActivityCategoryTitle' => 0,
+'[C]App%5CEntity%5CPurchaseItem%23setActivityCategoryTitle' => 1,
 'App%5CEntity%5CPurchaseItem%23getPurchase' => 0,
 '[C]App%5CEntity%5CPurchaseItem%23getPurchase' => 1,
 'App%5CEntity%5CPurchaseItem%23setPurchase' => 0,
@@ -690,6 +760,8 @@ return [[
 '[C]App%5CEntity%5CPurchaseItem%24activityName' => 1,
 'App%5CEntity%5CPurchaseItem%24activityPrice' => 0,
 '[C]App%5CEntity%5CPurchaseItem%24activityPrice' => 1,
+'App%5CEntity%5CPurchaseItem%24activityCategoryTitle' => 0,
+'[C]App%5CEntity%5CPurchaseItem%24activityCategoryTitle' => 1,
 'App%5CEntity%5CPurchaseItem%24activityStart' => 0,
 '[C]App%5CEntity%5CPurchaseItem%24activityStart' => 1,
 'App%5CEntity%5CPurchaseItem%24activityEnd' => 0,
@@ -742,6 +814,8 @@ return [[
 '[C]App%5CEntity%5CStaffSchedule%23setStaffScheduleSettings' => 1,
 'App%5CEntity%5CStaffSchedule%24staffScheduleSettings' => 0,
 '[C]App%5CEntity%5CStaffSchedule%24staffScheduleSettings' => 1,
+'App%5CEntity%5CStaffSchedule%24modifiedPrice' => 0,
+'[C]App%5CEntity%5CStaffSchedule%24modifiedPrice' => 1,
 'App%5CEntity%5CStaffScheduleSettings' => 0,
 '[C]App%5CEntity%5CStaffScheduleSettings' => 1,
 'App%5CEntity%5CStaffScheduleSettings%23getId' => 0,
@@ -986,6 +1060,10 @@ return [[
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23refresh' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23buildCollectionCacheKey' => 0,
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23buildCollectionCacheKey' => 1,
+'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23getCriteriaOrderings' => 0,
+'[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23getCriteriaOrderings' => 1,
+'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23mapToOrderEnumIfAvailable' => 0,
+'[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%23mapToOrderEnumIfAvailable' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CCachedPersister%23afterTransactionComplete' => 0,
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CCachedPersister%23afterTransactionComplete' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CCachedPersister%23afterTransactionRolledBack' => 0,
@@ -1014,6 +1092,8 @@ return [[
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24hydrator' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24cache' => 0,
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24cache' => 1,
+'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24filters' => 0,
+'[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24filters' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24cacheLogger' => 0,
 '[C]Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24cacheLogger' => 1,
 'Doctrine%5CORM%5CCache%5CPersister%5CEntity%5CAbstractEntityPersister%24regionName' => 0,
@@ -1256,6 +1336,14 @@ return [[
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getValues' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getIndividualValue' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getIndividualValue' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getCriteriaOrderings' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getCriteriaOrderings' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23mapToOrderEnumIfAvailable' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23mapToOrderEnumIfAvailable' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getReadLockSQL' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getReadLockSQL' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getWriteLockSQL' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%23getWriteLockSQL' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24comparisonMap' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24comparisonMap' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24insertSql' => 0,
@@ -1264,6 +1352,8 @@ return [[
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24limitsHandlingContext' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24noLimitsContext' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24noLimitsContext' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24filterHash' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CBasicEntityPersister%24filterHash' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CCachedPersisterContext' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CCachedPersisterContext' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CCachedPersisterContext%23__construct' => 0,
@@ -1314,6 +1404,10 @@ return [[
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23fetchVersionAndNotUpsertableValues' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getJoinSql' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getJoinSql' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getReadLockSQL' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getReadLockSQL' => 1,
+'Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getWriteLockSQL' => 0,
+'[C]Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getWriteLockSQL' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getSQLResultCasing' => 0,
 '[C]Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%23getSQLResultCasing' => 1,
 'Doctrine%5CORM%5CPersisters%5CEntity%5CJoinedSubclassPersister%24owningTableMap' => 0,
@@ -1450,7 +1544,7 @@ return [[
 ], [
 
 0 => [],
-1 => 1715515320,
+1 => 1763228020,
 2 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
@@ -1601,7 +1695,40 @@ return [[
 8 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
-            clone (\Symfony\Component\VarExporter\Internal\Registry::$prototypes['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone ($p['Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted')),
+        ],
+        null,
+        [
+            'Symfony\\Component\\Routing\\Annotation\\Route' => [
+                'path' => [
+                    '/payment',
+                ],
+                'name' => [
+                    'app_payment',
+                ],
+            ],
+            'Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted' => [
+                'attributes' => [
+                    1 => 'ROLE_USER',
+                ],
+                'message' => [
+                    1 => 'Vous devez être connecté pour accéder à vos commandes',
+                ],
+            ],
+        ],
+        [
+            $o[0],
+            $o[1],
+        ],
+        []
+    );
+},
+9 => static function () {
+    return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
+        $o = [
+            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone ($p['Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted')),
         ],
         null,
         [
@@ -1613,14 +1740,23 @@ return [[
                     'app_purchase_confirm',
                 ],
             ],
+            'Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted' => [
+                'attributes' => [
+                    1 => 'ROLE_USER',
+                ],
+                'message' => [
+                    1 => 'Vous devez être connecté pour confirmer une commande',
+                ],
+            ],
         ],
         [
             $o[0],
+            $o[1],
         ],
         []
     );
 },
-9 => static function () {
+10 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
             clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
@@ -1641,7 +1777,7 @@ return [[
                     1 => 'ROLE_USER',
                 ],
                 'message' => [
-                    1 => 'Vous devez être connecté pour  accéder vos commandes',
+                    1 => 'Vous devez être connecté pour accéder vos commandes',
                 ],
             ],
         ],
@@ -1652,10 +1788,11 @@ return [[
         []
     );
 },
-10 => static function () {
+11 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
-            clone (\Symfony\Component\VarExporter\Internal\Registry::$prototypes['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone ($p['Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted')),
         ],
         null,
         [
@@ -1667,14 +1804,55 @@ return [[
                     'purchase_payment_form',
                 ],
             ],
+            'Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted' => [
+                'attributes' => [
+                    1 => 'ROLE_USER',
+                ],
+                'message' => [
+                    1 => 'Vous devez être connecté pour payer une commande',
+                ],
+            ],
         ],
         [
             $o[0],
+            $o[1],
         ],
         []
     );
 },
-11 => static function () {
+12 => static function () {
+    return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
+        $o = [
+            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone ($p['Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted')),
+        ],
+        null,
+        [
+            'Symfony\\Component\\Routing\\Annotation\\Route' => [
+                'path' => [
+                    '/purchase/paylien/{id<[0-9]+>}/{purchaseItemId<[0-9]+>}',
+                ],
+                'name' => [
+                    'purchase_payment_form_lien',
+                ],
+            ],
+            'Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted' => [
+                'attributes' => [
+                    1 => 'ROLE_USER',
+                ],
+                'message' => [
+                    1 => 'Vous devez être connecté pour payer une commande',
+                ],
+            ],
+        ],
+        [
+            $o[0],
+            $o[1],
+        ],
+        []
+    );
+},
+13 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
             clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
@@ -1703,32 +1881,25 @@ return [[
         []
     );
 },
-12 => static function () {
+14 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
-            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Doctrine\\ORM\\Mapping\\OneToMany'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Doctrine\\ORM\\Mapping\\OneToMany')),
-            clone ($p['Doctrine\\ORM\\Mapping\\JoinColumn'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Doctrine\\ORM\\Mapping\\JoinColumn')),
+            clone (($p = &\Symfony\Component\VarExporter\Internal\Registry::$prototypes)['Symfony\\Component\\Routing\\Annotation\\Route'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Symfony\\Component\\Routing\\Annotation\\Route')),
+            clone ($p['Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted')),
         ],
         null,
         [
-            'stdClass' => [
-                'mappedBy' => [
-                    'activity',
-                ],
-                'targetEntity' => [
-                    'App\\Entity\\PurchaseItem',
-                ],
-                'orphanRemoval' => [
-                    true,
+            'Symfony\\Component\\Routing\\Annotation\\Route' => [
+                'path' => [
+                    '/purchase/terminatelien/{id<[0-9]+>}',
                 ],
                 'name' => [
-                    1 => 'id',
+                    'purchase_payment_success_lien',
                 ],
-                'referencedColumnName' => [
-                    1 => 'activity_id',
-                ],
-                'onDelete' => [
-                    1 => 'CASCADE',
+            ],
+            'Sensio\\Bundle\\FrameworkExtraBundle\\Configuration\\IsGranted' => [
+                'attributes' => [
+                    1 => 'ROLE_USER',
                 ],
             ],
         ],
@@ -1739,7 +1910,34 @@ return [[
         []
     );
 },
-13 => static function () {
+15 => static function () {
+    return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
+        $o = [
+            clone (\Symfony\Component\VarExporter\Internal\Registry::$prototypes['Doctrine\\ORM\\Mapping\\OneToMany'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Doctrine\\ORM\\Mapping\\OneToMany')),
+        ],
+        null,
+        [
+            'stdClass' => [
+                'mappedBy' => [
+                    'activity',
+                ],
+                'targetEntity' => [
+                    'App\\Entity\\PurchaseItem',
+                ],
+                'cascade' => [
+                    [
+                        'remove',
+                    ],
+                ],
+            ],
+        ],
+        [
+            $o[0],
+        ],
+        []
+    );
+},
+16 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
             clone (\Symfony\Component\VarExporter\Internal\Registry::$prototypes['Doctrine\\ORM\\Mapping\\OneToMany'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Doctrine\\ORM\\Mapping\\OneToMany')),
@@ -1753,8 +1951,10 @@ return [[
                 'targetEntity' => [
                     'PurchaseItem',
                 ],
-                'orphanRemoval' => [
-                    true,
+                'cascade' => [
+                    [
+                        'remove',
+                    ],
                 ],
             ],
         ],
@@ -1764,7 +1964,7 @@ return [[
         []
     );
 },
-14 => static function () {
+17 => static function () {
     return \Symfony\Component\VarExporter\Internal\Hydrator::hydrate(
         $o = [
             clone (\Symfony\Component\VarExporter\Internal\Registry::$prototypes['Doctrine\\ORM\\Mapping\\PrePersist'] ?? \Symfony\Component\VarExporter\Internal\Registry::p('Doctrine\\ORM\\Mapping\\PrePersist')),

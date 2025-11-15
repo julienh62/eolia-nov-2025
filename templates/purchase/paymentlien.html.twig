@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Payez votre acompte avec Stripe</h1>
+    <h1>Paiement</h1>
  
    {% for purchase in allPurchaseDetails %}
         {% for detail in purchase %}
@@ -37,7 +37,7 @@
 
         <button id="submit" class="success">
             <div class="spinner hidden" id="spinner"></div>
-            <span id="button-text">Payer avec Stripe</span>
+            <span id="button-text">Payer</span>
         </button>
         <p id="card-error" role="alert"></p>
     </form>

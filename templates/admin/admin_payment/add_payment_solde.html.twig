@@ -1,0 +1,19 @@
+{% extends 'base.admin.html.twig' %}
+
+{% block title %}New paiement{% endblock %}
+
+{% block body %}
+{{ form_start(form) }}
+    <div>
+        <label for="payment_value">Montant à payer :</label>
+        {{ form_widget(form.value, {'attr': {'step': '0.01'}}) }}
+    </div>
+
+    <button type="submit">Payer</button>
+{{ form_end(form) }}
+
+
+
+
+    <a href="{{ path('app_admin_payment') }}">Retour à la liste</a>
+{% endblock %}

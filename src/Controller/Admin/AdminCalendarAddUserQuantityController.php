@@ -2,7 +2,6 @@
 
 namespace App\Controller\Admin;
 
-
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -19,7 +18,6 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class AdminCalendarAddUserQuantityController extends AbstractController
 {   
-
     private $managerRegistry;
 
     public function __construct(ManagerRegistry $managerRegistry)
@@ -29,149 +27,100 @@ class AdminCalendarAddUserQuantityController extends AbstractController
     
     private function isStockValid(Activity $activity, int $quantity): bool
     {
-
         return $activity->getStock() >= $quantity;
     }
 
-
-
-    #[Route('/admin/calendaradduserquantity/{id}/{newUserId}',
-        name: 'admin_calendar_add_user_quantity', methods: ['GET', 'POST'])]
-    public function calendarAddUserQuantity(Activity $activity, Request $request,
-      $id, $newUserId, SendMailService $sendMailService, EventDispatcherInterface $dispatcher): Response
+    #[Route('/admin/calendaradduserquantity/{activityId}/{newUserId}', name: 'admin_calendar_add_user_quantity', methods: ['GET', 'POST'])]
+    public function calendarAddUserQuantity(Request $request, 
+    $activityId, $newUserId, SendMailService $sendMailService, 
+    EventDispatcherInterface $dispatcher): Response
     {
-       // dd($id); calendarId 
-        $newUserId = $request->attributes->get('newUserId');
-        
-        // Fetch the user and calendar entities
+        // Manuellement récupérer l'entité Activity par son ID
+        $activityRepository = $this->managerRegistry->getRepository(Activity::class);
+        $activity = $activityRepository->find($activityId); // Utilise $activityId ici
+
+        // Récupérer l'utilisateur
         $userRepository = $this->managerRegistry->getRepository(User::class);
         $user = $userRepository->find($newUserId);
-        
-        $initialStock = $activity->getStock();
-  
 
-        // Verify if user and calendar entities are fetched successfully
-        if (!$user || !$activity) {
+        // Vérification si les entités sont valides
+        if (!$activity || !$user) {
             throw $this->createNotFoundException('User or Activity not found.');
         }
-     
 
-
-        // Create an instance of the Purchase and PurchaseItem entities
+        // Création des entités Purchase et PurchaseItem
         $purchase = new Purchase();
         $purchase->setUser($user);
-       // $purchase->setFullName($user->getFullName());
-        
 
-        // Get the calendar price from the fetched Calendar entity
         $activityPrice = $activity->getPrice();
-
         $activityCategoryTitle = $activity->getCategory()->getTitleCategory();
-        //  dd($activityCategoryTitle);
         $purchaseItem = new PurchaseItem();
         $purchaseItem->setActivityPrice($activityPrice);
         $purchaseItem->setActivityName($activity->getTitle());
         $purchaseItem->setActivityStart($activity->getStart());
         $purchaseItem->setActivityEnd($activity->getEnd());
         $purchaseItem->setActivityCategoryTitle($activityCategoryTitle);
-       // $purchaseItem->setCalendarStock($calendar->getStock()); 
         $purchaseItem->setActivity($activity);
 
-
-
-        // Create the form
+        // Création du formulaire
         $form = $this->createForm(UserWithQuantityType::class, $purchaseItem);
-        $isStockValid = true; // Initialize the variable
+        $isStockValid = true; // Initialisation de la variable
 
-        // Handle the form submission
+        // Traitement de la soumission du formulaire
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-
-      
-
-
-            // Get the quantity from the form data
+            // Récupération de la quantité depuis le formulaire
             $quantity = $purchaseItem->getQuantity();
-            $purchaseItemId = $purchaseItem->getId();
-         //dd($quantity);
-        
-     // Calculate the isStockValid value based on your validation logic
-     $isStockValid = $this->isStockValid($activity, $quantity);
-   // dd($isStockValid);
 
+            // Vérification de la validité du stock
+            $isStockValid = $this->isStockValid($activity, $quantity);
 
-          $purchaseItem->setActivityCategoryTitle($activityCategoryTitle);
-            // Update the PurchaseItem entity with the quantity
-
+            // Mise à jour de l'élément d'achat avec la quantité
             $purchaseItem->setQuantity($quantity);
 
-             // Calcul du total
-             $total = $activityPrice * $quantity;
-//dd($total);
-           // $purchase->setTotal($total);
-
+            // Calcul du total
+            $total = $activityPrice * $quantity;
             $purchaseItem->setTotal($total);
-        //   dd($purchase);            //  dd($total);
-                  // Associez le montant total au Purchase
-            //      $purchase->setTotal($total);
 
-            // Associate the purchase item with the purchase
+            // Association de l'élément d'achat à l'achat
             $purchaseItem->setPurchase($purchase);
-          // dd($purchaseItem);
-           
-         //   dd($purchase);
-            //  the purchase item to the purchase
             $purchase->addPurchaseItem($purchaseItem);
 
-                    //Lancer un evnmnt qui permet
-        // de decrementer le stock de produit
-        // purchase.successStock est le nom donné à l'evnmnt (dossier Event)
-        $purchaseEventStock = new PurchaseSuccessEventStock($purchase);
-        $dispatcher->dispatch($purchaseEventStock, 'purchase.successStock');
+            // Lancement d'un événement pour mettre à jour le stock
+            $purchaseEventStock = new PurchaseSuccessEventStock($purchase);
+            $dispatcher->dispatch($purchaseEventStock, 'purchase.successStock');
 
-
-
-
-
-            // Persist the entities to the database
+            // Sauvegarde des entités dans la base de données
             $entityManager = $this->managerRegistry->getManager();
             $entityManager->persist($purchase);
             $entityManager->persist($purchaseItem);
-           // $entityManager->persist($calendar);
             $entityManager->flush();
 
-            // Récupérer l'identifiant de l'élément d'achat après la persistance
-              $purchaseItemId = $purchaseItem->getId();
-
-
-               // attention Utilisez une adresse e-mail autorisée par IONOS comme expéditeur
-               $fromEmail = 'basenautique@jereservemonactivite.fr'; // Adresse IONOS autorisée
-
-               // Envoyer un e-mail de confirmation avec le mot de passe non haché
-               $sendMailService->send(
-                  $fromEmail,
+            // Envoi de l'email de confirmation
+            $fromEmail = 'basenautique@jereservemonactivite.fr'; // Adresse IONOS autorisée
+            $sendMailService->send(
+                $fromEmail,
                 $user->getEmail(),
                 'Lien de paiement',
                 'lien_payment',
                 [
-                    'user' => $user, 
-                'purchase' => $purchase,
-                'purchaseItemId' => $purchaseItemId 
+                    'user' => $user,
+                    'purchase' => $purchase,
+                    'purchaseItemId' => $purchaseItem->getId()
                 ]
             );
 
-
-
-            // Redirect the user after successful form submission
+            // Redirection après soumission réussie du formulaire
             return $this->redirectToRoute('app_admin_agenda');
         }
-
-        // Render the form template with the form data
+         // dd($activityId);
+        // Rendu du formulaire
         return $this->render('admin/calendar/add_user_quantity.html.twig', [
             'form' => $form->createView(),
             'user' => $user,
             'activity' => $activity,
-           'isStockValid' => $isStockValid,
+            'activityId' => $activityId,
+            'isStockValid' => $isStockValid,
         ]);
     }
 }

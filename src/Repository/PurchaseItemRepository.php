@@ -185,7 +185,7 @@ class PurchaseItemRepository extends ServiceEntityRepository
           ->join('pi.purchase', 'pu') // jointure entre Purchase et PurchaseItem
           //->join('pi.payments','pip')
           ->select('c.id as activityId, pu.id as purchaseId, u.id as userId, pi.id as purchaseItemId,
-           c.start, c.end, c.title, u.fullName,u.email, pi.activityPrice, pi.quantity, pi.total, pu.status')
+           c.start, c.end, c.title, u.fullName,u.phone, pi.activityPrice, pi.quantity, pi.total, pu.status')
           ->join('pi.activity', 'c') // jointure entre PurchaseItem et Activity
           ->join('pu.user', 'u') // jointure entre Purchase et User
          // ->andWhere('u.fullName = :fullName') // condition pour le nom complet de l'utilisateur
@@ -195,6 +195,22 @@ class PurchaseItemRepository extends ServiceEntityRepository
           ->getQuery()
           ->getResult();
   }
+
+
+ public function findDetailActivityIds($activityIds)
+  {
+      return $this->createQueryBuilder('pi')
+          ->join('pi.purchase', 'pu') // Jointure entre Purchase et PurchaseItem
+          ->select('c.id as activityId, pu.id as purchaseId, u.id as userId, pi.id as purchaseItemId,
+                   c.start, c.end, c.title, u.fullName, u.phone, pi.activityPrice, pi.quantity, pi.total, pu.status')
+          ->join('pi.activity', 'c') // Jointure entre PurchaseItem et Activity
+          ->join('pu.user', 'u') // Jointure entre Purchase et User
+          ->andWhere('c.id IN (:activityIds)') // Utilisation de IN pour accepter plusieurs activityId
+          ->setParameter('activityIds', $activityIds) // Passer le tableau d'activityIds
+          ->getQuery()
+          ->getResult();
+  }
+  
 
 
      //recuperer les quantité commandées, nom et quantité
@@ -235,6 +251,63 @@ class PurchaseItemRepository extends ServiceEntityRepository
 
 
     }
+    //recuperer les montants total à payer pour des user donné  pour une activitéId donné
+    public function getTotalAmountToPayByActivityAndUsers(int $activityId, array $userIds): array
+    {
+        return $this->createQueryBuilder('pi') // 'pi' représente PurchaseItem
+            ->select('u.id AS userId, SUM(COALESCE(pi.activityPrice, 0) * COALESCE(pi.quantity, 0)) AS totalpayment')
+            ->innerJoin('pi.purchase', 'p') // Jointure avec Purchase
+            ->innerJoin('p.user', 'u') // Jointure avec User
+            ->where('pi.activity = :activityId')
+            ->andWhere('u.id IN (:userIds)')
+            ->setParameter('activityId', $activityId)
+            ->setParameter('userIds', $userIds)
+            ->groupBy('u.id')
+            ->getQuery()
+            ->getResult();
+    }
+    
+    
+
+  // Méthode pour récupérer les emails associés aux PurchaseItems d'une activité
+  public function getEmailsByActivity($activityId)
+  {
+      $qb = $this->createQueryBuilder('pi')
+          ->join('pi.purchase', 'p') // On joint la table PurchaseItem -> Purchase
+          ->join('p.user', 'u') // On joint la table Purchase -> User
+          ->where('pi.activity = :activityId') // On filtre par l'ID de l'activité
+          ->setParameter('activityId', $activityId)
+          ->select('u.email'); // On sélectionne seulement l'email de l'utilisateur
+
+      return $qb->getQuery()->getResult(); // Retourne un tableau avec les emails
+  }
+
+
+
+// Récupérer les quantités commandées, nom, et quantité pour un calendrier donné et filtrer par plusieurs userIds
+public function findQuantityActivityIds($activityId, array $userIds = [])
+{
+    $queryBuilder = $this->createQueryBuilder('pi')
+        ->join('pi.purchase', 'pu')
+        ->join('pi.activity', 'c')
+        ->join('pu.user', 'u')
+        ->select('c.id as activityId, pu.id as purchaseId, u.id as userId, pi.id as purchaseItemId, 
+                 c.start, c.end, c.title, u.fullName, u.email, pi.activityPrice, pi.quantity, 
+                 pi.total, pu.status') // Sélection de l'ID du paiement
+        ->andWhere('c.id = :activityId')
+        ->setParameter('activityId', $activityId);
+
+    if (!empty($userIds)) {
+        $queryBuilder->andWhere('u.id IN (:userIds)')
+                     ->setParameter('userIds', $userIds);
+    }
+
+    return $queryBuilder->getQuery()->getResult();
+}
+
+
+
+
 
 
 public function deletePurchaseUsers($id, $userId)
@@ -370,4 +443,5 @@ WHERE pi.activitie_id = :id
 
 
 }
+
 

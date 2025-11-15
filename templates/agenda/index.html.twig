@@ -111,7 +111,7 @@
 
                     calendar.on('eventClick', (e) => {
                         let encodedId = encodeURIComponent(e.event.id);
-                        let url = "https://jereservemonactivite.fr/activitieshow/" + encodedId;
+                        let url = "https://127.0.0.1:8000/activitieshow/" + encodedId;
                         window.location.href = url;
                     });
 

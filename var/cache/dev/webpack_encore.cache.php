@@ -12,24 +12,23 @@ return [[
     'entrypoints' => [
         'app' => [
             'js' => [
-                '/build/runtime.js',
-                '/build/vendors-node_modules_core-js_internals_a-constructor_js-node_modules_core-js_internals_array--ebd428.js',
-                '/build/vendors-node_modules_hotwired_turbo-rails_app_javascript_turbo_index_js-node_modules_symfony_-5bc1c2.js',
-                '/build/app.js',
+                '/build/runtime.860ccb08.js',
+                '/build/933.820b3da0.js',
+                '/build/170.77097dc5.js',
+                '/build/app.e7361b90.js',
             ],
             'css' => [
-                '/build/assets_styles_app_css-assets_styles_style_css.css',
+                '/build/771.aa592ed1.css',
             ],
         ],
         'user' => [
             'js' => [
-                '/build/runtime.js',
-                '/build/vendors-node_modules_core-js_internals_a-constructor_js-node_modules_core-js_internals_array--ebd428.js',
-                '/build/vendors-node_modules_core-js_modules_es_array_concat_js-node_modules_core-js_modules_es_array-e643a4.js',
-                '/build/user.js',
+                '/build/runtime.860ccb08.js',
+                '/build/933.820b3da0.js',
+                '/build/user.abd46138.js',
             ],
             'css' => [
-                '/build/assets_styles_app_css-assets_styles_style_css.css',
+                '/build/771.aa592ed1.css',
             ],
         ],
     ],

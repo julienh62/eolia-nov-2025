@@ -18,7 +18,9 @@
     {{ form_end(form) }}
 
 <p>Un mail avec un lien de paiement sera envoyé à l'utilisateur</p>
-    <a href="{{ path('admin_agenda_detail', {'id': activity.id}) }}">Retour à la séance</a>
+    {# <a href="{{ path('admin_agenda_detail', {'id': activity.id}) }}">Retour à la séance</a> #}
+    <a href="{{ path('admin_agenda_detail', {'activityId': activityId}) }}">Retour à la séance</a>
+
 {% endblock %}
 {% block javascripts %}
 <script>

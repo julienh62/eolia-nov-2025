@@ -1,6 +1,6 @@
 {% extends 'base.admin.html.twig' %}
 
-{% block title %}eoliacalendar!{% endblock %}
+{% block title %}127.0.0.1:8000!{% endblock %}
 
 {% block body %}
     {# me donne le json de data #}
@@ -24,14 +24,14 @@
 
     <script>
         console.log("coucou");
-        
+       
         let calendarElt = document.querySelector("#calendrier");
         let mediaQuery = window.matchMedia("(max-width: 1000px)");
         let calendar;
         let quantityCommanded; // Déclarer quantityCommanded en dehors de la fonction window.onload
         let totalPlace; // Déclarer totalPlace en dehors de la fonction window.onload
-        
-        
+       
+       
 
         function updateCalendarDuration() {
             if (mediaQuery.matches) {
@@ -88,23 +88,32 @@ window.onload = () => {
             quantities.push({ quantityCommanded, totalPlace });
         });
 
-        eventElements.forEach((eventElement, index) => {
-            if (quantities[index]) {
-                const { quantityCommanded, totalPlace } = quantities[index];
-                if (quantityCommanded && totalPlace) {
-                    const currentColor = getComputedStyle(eventElement).backgroundColor;
-                    console.log('Couleur de fond actuelle (RGB):', currentColor);
+     eventElements.forEach((eventElement, index) => {
+      if (quantities[index]) {
+        const { quantityCommanded, totalPlace } = quantities[index];
+        if (quantityCommanded && totalPlace) {
+            const currentColor = getComputedStyle(eventElement).backgroundColor;
+            console.log('Couleur de fond actuelle (RGB):', currentColor);
 
-                    const ratio = quantityCommanded / totalPlace;
-                    console.log(`Event ${index + 1}: Ratio = ${ratio}`);
-                    if (ratio > 0.75) {
-                        eventElement.style.backgroundColor = darkenColor(currentColor, 100);
-                    } else if (ratio > 0.5) {
-                        eventElement.style.backgroundColor = darkenColor(currentColor, 50);
-                    }
-                }
+            const ratio = quantityCommanded / totalPlace;
+            console.log(`Event ${index + 1}: Ratio = ${ratio}`);
+
+            // Lier l'événement à un ID unique via un attribut 'data-id' (si nécessaire)
+            eventElement.setAttribute('data-id', index + 1);
+
+            // Modifier la couleur de fond en fonction du ratio
+            if (ratio > 0.75) {
+                eventElement.style.backgroundColor = darkenColor(currentColor, 100);
+            } else if (ratio > 0.5) {
+                eventElement.style.backgroundColor = darkenColor(currentColor, 50);
             }
-        });
+
+            // Debug : Vérification de l'événement modifié
+            console.log(`Event ${eventElement.getAttribute('data-id')} color changed!`);
+        }
+    }
+});
+
     }
 
     calendar = new FullCalendar.Calendar(calendarElt, {
@@ -183,7 +192,7 @@ window.onload = () => {
         eventResizableFromStart: true,
         eventClick: function(e) {
             let id = encodeURIComponent(e.event.id);
-            let url = "https://jereservemonactivite.fr/admin/agendadetail/" + id;
+            let url = "https://127.0.0.1:8000/admin/agendadetail/" + id;
             window.location.href = url;
         },
         dateClick: function(info) {
@@ -192,7 +201,7 @@ window.onload = () => {
              
 
             document.cookie = `clickedDate=${encodeURIComponent(clickedDate)}; path=/; SameSite=None; Secure`;
-            let baseUrl = 'https://jereservemonactivite.fr/admin/';
+            let baseUrl = 'https://127.0.0.1:8000/admin/';
             let path = 'createCalendarChoose';
             let url = baseUrl + encodeURIComponent(path);
             window.location.href = url;
@@ -202,7 +211,10 @@ window.onload = () => {
         },
         eventsSet: function() {
             applyColorChanges();
-        }
+        },
+        datesSet: function() {  
+          setTimeout(applyColorChanges, 100);
+    }
     });
 
     calendar.render();

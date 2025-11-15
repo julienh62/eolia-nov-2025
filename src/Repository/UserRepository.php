@@ -8,6 +8,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
+use Doctrine\ORM\Query\Expr\Join; // Importation correcte de la classe Join
 
 /**
  * @extends ServiceEntityRepository<User>
@@ -153,23 +154,17 @@ public function getPurchaseUserQuantity($userId)
 // pour un calendrier donné
 public function getPaymentUser($userId)
 {
-
     return $this->createQueryBuilder('u')
-       //->select('pi.purchase.id, user.fullName, pi.quantity')
-      
-        ->join('u.purchases', 'pu') // jointure entre user et purchase
-        ->join('pu.purchaseItems', 'pui') // jointure entre purchase et purchaseItzm
-        ->join('pui.payments', 'puip') // jointure entre purchaseitem et payment
-        ->join('puip.TypeOfPayments', 'puipp') // jointure entre purchaseitem et payment
-        ->select('puip.value, puip.created, puipp.title')
-        ->andWhere('u.id = :userId')
-        ->setParameter('userId', $userId)
-        ->getQuery()
-        ->getResult();
-
+    ->join('u.purchases', 'pu')
+    ->join('pu.purchaseItems', 'pui')
+    ->join('pui.payments', 'puip')
+    ->join('puip.TypeOfPayments', 'puipp')
+    ->andWhere('u.id = :userId')
+    ->setParameter('userId', $userId)
+    ->select('puip.value, puip.created, pui.quantity, puipp.title')
+    ->getQuery()
+    ->getResult();
 }
-
-
 
 //recuperer les quantité commandées, nom et quantité
 // pour un calendrier donné
@@ -329,6 +324,45 @@ public function searchByPartialName($searchItemName)
             ->getQuery()
             ->getResult();
     }
+
+    public function findByActivityAndUserTotalPayments(int $activityId, array $userIds)
+{
+    return $this->createQueryBuilder('u')
+        ->join('u.purchases', 'pu')  // Lien entre User et Purchase
+        ->join('pu.purchaseItems', 'pi') // Lien entre Purchase et PurchaseItem
+        ->join('pi.payments', 'p') // Lien entre PurchaseItem et Payment
+        ->join('pi.activity', 'a') // Lien entre PurchaseItem et Activity
+        ->select('u.id as userId, SUM(p.value) as total')
+        ->where('a.id = :activityId') // Filtrer sur Activity ID
+        ->andWhere('u.id IN (:userIds)') // Filtrer sur les users
+        ->setParameter('activityId', $activityId)
+        ->setParameter('userIds', $userIds)
+        ->groupBy('u.id')
+        ->getQuery()
+        ->getResult();
+}
+
+
+    // Méthode pour récupérer les paiements d'un utilisateur et d'une activité
+ // Méthode pour récupérer les paiements d'un utilisateur et d'une activité
+ public function findPaymentsByUserAndActivity($userId, $activityId)
+ {
+     $qb = $this->createQueryBuilder('u')  // 'u' est l'alias pour User
+         ->innerJoin('u.purchases', 'p')  // Jointure avec l'entité Purchase via l'association purchases
+         ->innerJoin('p.purchaseItems', 'pi')  // Jointure avec l'entité PurchaseItem
+         ->innerJoin('pi.activity', 'a')  // Jointure avec l'entité Activity
+         ->where('u.id = :userId')  // Filtrer par ID d'utilisateur
+         ->andWhere('a.id = :activityId')  // Filtrer par ID d'activité
+         ->andWhere('p.status = :status')  // Filtrer par statut "PAID"
+         ->setParameter('userId', $userId)
+         ->setParameter('activityId', $activityId)
+         ->setParameter('status', 'PAID')
+         ->getQuery();
+
+     return $qb->getResult();  // Retourne les résultats de la requête
+ }
+
+
 
 //    /**
 //     * @return User[] Returns an array of User objects

@@ -11,6 +11,7 @@ use App\Service\SendMailService;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\User;
 use App\Entity\Calendar;
+use App\Repository\CalendarRepository;
 use App\Form\UserType;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -26,12 +27,24 @@ class AdminCalendarAddUserController extends AbstractController
         $this->sendMailService = $sendMailService;
         $this->passwordEncoder = $passwordEncoder;
     }
-    #[Route('admin/calendaradduser/{id}', name: 'admin_calendar_add_user', methods: ['GET', 'POST'])]
-    public function calendarAddUser(Request $request,EntityManagerInterface $entityManager, Calendar $calendar, $id, SendMailService $sendMailService, UserRepository $userRepository): Response
+    #[Route('admin/calendaradduser/{activityId}',
+     name: 'admin_calendar_add_user', methods: ['GET', 'POST'])]
+    public function calendarAddUser(Request $request,
+    EntityManagerInterface $entityManager, CalendarRepository $calendarRepository, 
+    $activityId, SendMailService $sendMailService,
+     UserRepository $userRepository): Response
     {
+            // Récupérer l'objet Calendar via le repository
+        $calendar = $calendarRepository->find($activityId);
+
+        // Vérifier si l'objet existe, sinon erreur 404
+        if (!$calendar) {
+            throw $this->createNotFoundException('Calendrier non trouvé.');
+        }
+
         $title = $calendar->getTitle();
         $price = $calendar->getPrice();
-    
+        
         // Create the response
         $response = new Response();
     
@@ -95,8 +108,10 @@ class AdminCalendarAddUserController extends AbstractController
          
 
             return $this->redirectToRoute('admin_calendar_add_user_quantity', [
-                'id' => $id,
+                'activityId' => $activityId,
                 'newUserId' => $newUserId,
+               
+
             ]);
         }
     

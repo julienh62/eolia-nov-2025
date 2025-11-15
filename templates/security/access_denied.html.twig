@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+    <h1>Accès refusé</h1>
+    <p>Vous n'avez pas les permissions nécessaires pour accéder à cette page.</p>
+    <p>Si vous pensez avoir besoin d'un accès administrateur, </p>
+     <p> veuillez contacter l'administrateur du site</p>
+    <p>à l'adresse suivante; </p>
+    <p> jhennebo@gmail.com ,   tel 06 66 51 00 97   ,  Julien Hennebo   </p>
+    <br>
+    <a href="{{ path('app_home') }}">Retour à l'accueil</a>
+{% endblock %}

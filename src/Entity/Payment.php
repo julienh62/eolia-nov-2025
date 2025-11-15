@@ -18,8 +18,8 @@ class Payment
     private ?int $id = null;
 
 
-    #[ORM\Column(nullable: true)]
-    private ?int $value = null;
+    #[ORM\Column(type: 'decimal', precision: 10, scale: 2, nullable: true)] 
+    private ?float $value = null; // 
 
     #[ORM\ManyToMany(targetEntity: PurchaseItem::class, inversedBy: 'payments')]
     private Collection $PurchaseItems;
@@ -54,15 +54,14 @@ class Payment
         return $this->created->format('Y-m-d H:i:s');
     }
 
-    public function getValue(): ?int
+    public function getValue(): ?float
     {
         return $this->value;
     }
 
-    public function setValue(?int $value): static
+    public function setValue(?float $value): self
     {
         $this->value = $value;
-
         return $this;
     }
     

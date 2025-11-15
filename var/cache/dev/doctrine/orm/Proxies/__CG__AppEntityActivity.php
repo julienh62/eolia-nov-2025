@@ -180,7 +180,7 @@ class Activity extends \App\Entity\Activity implements \Doctrine\ORM\Proxy\Proxy
      * {@inheritDoc}
      * @internal generated method: use only when explicitly handling proxy specific loading logic
      */
-    public function __setInitializer(\Closure $initializer = null): void
+    public function __setInitializer(?\Closure $initializer = null): void
     {
         $this->__initializer__ = $initializer;
     }
@@ -198,7 +198,7 @@ class Activity extends \App\Entity\Activity implements \Doctrine\ORM\Proxy\Proxy
      * {@inheritDoc}
      * @internal generated method: use only when explicitly handling proxy specific loading logic
      */
-    public function __setCloner(\Closure $cloner = null): void
+    public function __setCloner(?\Closure $cloner = null): void
     {
         $this->__cloner__ = $cloner;
     }
@@ -556,6 +556,50 @@ class Activity extends \App\Entity\Activity implements \Doctrine\ORM\Proxy\Proxy
         $this->__initializer__ && $this->__initializer__->__invoke($this, 'getClassName', []);
 
         return parent::getClassName();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function isVisible(): ?bool
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'isVisible', []);
+
+        return parent::isVisible();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setVisible(bool $visible): static
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setVisible', [$visible]);
+
+        return parent::setVisible($visible);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function isAnnulation(): ?bool
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'isAnnulation', []);
+
+        return parent::isAnnulation();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setAnnulation(?bool $annulation): static
+    {
+
+        $this->__initializer__ && $this->__initializer__->__invoke($this, 'setAnnulation', [$annulation]);
+
+        return parent::setAnnulation($annulation);
     }
 
 }
